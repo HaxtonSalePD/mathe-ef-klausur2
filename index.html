@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klausur 2 · Differenzialrechnung · Mathe EF – Lernbroschüre</title>
+<style>
+:root{
+  --ink:#1c2230; --muted:#5d6676; --paper:#f7f5f0; --card:#ffffff; --line:#e2ded4;
+  --accent:#1f5fa8; --accent-soft:#e8f0fa;
+  --f:#1f6fb2; --fp:#d9480f; --sec:#2b8a3e; --tan:#7048e8;
+  --merke:#1f5fa8; --merke-bg:#eef4fb;
+  --bsp:#6b7280; --bsp-bg:#f6f6f4;
+  --warn:#c92a2a; --warn-bg:#fdf0ef;
+  --tipp:#2b8a3e; --tipp-bg:#eef8f0;
+  --klausur:#9c6500; --klausur-bg:#fff7e6;
+  --cas:#334155; --cas-bg:#f1f4f8;
+  --radius:12px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",Times,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:50;transition:width .1s}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1200px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 18px 28px 24px;border-right:1px solid var(--line)}
+nav.toc .brand{font:700 15px/1.3 var(--sans);letter-spacing:.02em;margin-bottom:4px}
+nav.toc .brand small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+nav.toc ol{list-style:none;padding:0;margin:18px 0 0}
+nav.toc li a{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.35}
+nav.toc li a .n{font:600 12px/1 var(--sans);color:var(--muted);min-width:18px}
+nav.toc li a:hover{background:#ece9e1}
+nav.toc li a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.toc li a.active .n{color:var(--accent)}
+nav.toc .side-progress{margin-top:22px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;color:var(--muted)}
+nav.toc .bar{height:8px;background:#ece9e1;border-radius:99px;overflow:hidden;margin-top:8px}
+nav.toc .bar span{display:block;height:100%;background:var(--sec);width:0;transition:width .3s}
+main{padding:0 40px 80px;min-width:0}
+.mobile-nav{display:none}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .cover .chips span{font-size:12.5px}
+  .calc,.display{font-size:1em}
+  .m{white-space:normal}
+  nav.toc{display:none}
+  main{padding:0 16px 60px}
+  .mobile-nav{display:block;position:sticky;top:0;z-index:20;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line)}
+  .mobile-nav select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);font:inherit;background:var(--card)}
+}
+
+/* ---------- Cover ---------- */
+.cover{margin:28px 0 10px;padding:44px 44px 36px;border-radius:20px;background:linear-gradient(135deg,#17345c 0%,#1f5fa8 60%,#2f7fc9 100%);color:#fff;position:relative;overflow:hidden}
+.cover svg.deco{position:absolute;right:-20px;bottom:-30px;width:380px;opacity:.28}
+.cover .kicker{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.cover h1{font:700 44px/1.1 var(--serif);margin:14px 0 10px;max-width:620px}
+.cover p{max-width:560px;margin:0;opacity:.92;font-size:17px}
+.cover .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative}
+.cover .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:99px;font-size:13.5px}
+@media (max-width:600px){.cover{padding:28px 22px}.cover h1{font-size:32px}}
+
+/* ---------- Sections ---------- */
+section.chapter{padding-top:40px}
+.chapter-head{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.chapter-head .num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 20px/1 var(--sans)}
+.chapter-head h2{font:700 30px/1.15 var(--serif);margin:0}
+.chapter .lead{color:var(--muted);font-size:17px;margin:4px 0 18px}
+h3{font:700 21px/1.3 var(--serif);margin:34px 0 10px}
+h4{font:700 16px/1.3 var(--sans);margin:22px 0 8px}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0}
+hr.soft{border:0;border-top:1px dashed var(--line);margin:28px 0}
+
+/* ---------- Boxes ---------- */
+.box{border-radius:var(--radius);padding:16px 20px 14px;margin:16px 0;border:1px solid;border-left-width:5px;background:var(--card)}
+.box > .label{font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.box > .label::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.box p:first-of-type{margin-top:0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.merke{border-color:#c9d9ee;border-left-color:var(--merke);background:var(--merke-bg)} .merke>.label{color:var(--merke)}
+.bsp{border-color:var(--line);border-left-color:var(--bsp);background:var(--bsp-bg)} .bsp>.label{color:var(--bsp)}
+.warn{border-color:#f2cfcb;border-left-color:var(--warn);background:var(--warn-bg)} .warn>.label{color:var(--warn)}
+.tipp{border-color:#cfe8d5;border-left-color:var(--tipp);background:var(--tipp-bg)} .tipp>.label{color:var(--tipp)}
+.klausur{border-color:#f1dfb5;border-left-color:var(--klausur);background:var(--klausur-bg)} .klausur>.label{color:var(--klausur)}
+.cas{border-color:#d5dce6;border-left-color:var(--cas);background:var(--cas-bg)} .cas>.label{color:var(--cas)}
+.extra{border-style:dashed;border-left-style:solid}
+
+/* ---------- Math ---------- */
+.m{font-family:var(--math);font-size:1.08em;white-space:nowrap}
+.m i,.mi{font-style:italic}
+p.m,td.m{white-space:normal}
+.display{font-family:var(--math);font-size:1.22em;text-align:center;margin:14px 0;overflow-x:auto;padding:4px 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+.frac>span{padding:0 .25em;line-height:1.2}
+.frac>span:first-child{border-bottom:1.2px solid currentColor}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:.15em}
+.lim small{font-size:.62em;margin-top:2px}
+.fp{color:var(--fp);font-weight:600}
+.ff{color:var(--f);font-weight:600}
+.steps{counter-reset:st;list-style:none;padding:0;margin:12px 0}
+.steps>li{counter-increment:st;position:relative;padding:4px 0 8px 40px}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font:700 13px/26px var(--sans);text-align:center}
+.calc{font-family:var(--math);font-size:1.06em;line-height:2.1;overflow-x:auto}
+.calc .row{white-space:nowrap}
+.calc .note{font-family:var(--sans);font-size:.82em;color:var(--muted);margin-left:12px}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#efece5;font-weight:600}
+td.c,th.c{text-align:center}
+tr.hl td{background:#fff7e6}
+
+/* ---------- Interactives ---------- */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.lab-title{font:700 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tan);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.lab-title::before{content:"▶";font-size:10px}
+.lab svg.plot{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid #eceae4;touch-action:none}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:12px 0 4px;font-size:15px}
+.controls label{display:flex;align-items:center;gap:8px}
+.controls input[type=range]{width:200px;accent-color:var(--accent)}
+.readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.readout .pill{background:#f3f1ec;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--math);font-size:15.5px}
+.readout .pill b{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:600;margin-right:6px;letter-spacing:.02em}
+.status{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);color:#173f70;font-size:15px}
+button,.btn{font:600 14.5px/1 var(--sans);padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#f1efe9}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#174c88}
+select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+
+.quiz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.quiz-grid .opt{border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:#fff;transition:border-color .15s,transform .1s}
+.quiz-grid .opt:hover{border-color:#9db8db}
+.quiz-grid .opt .tag{font:700 14px/1 var(--sans);margin:2px 0 6px 4px}
+.quiz-grid .opt.right{border-color:var(--sec);background:#f1faf3}
+.quiz-grid .opt.wrong{border-color:var(--warn);background:#fdf3f2}
+.quiz-grid svg{width:100%;height:auto;display:block}
+@media (max-width:640px){.quiz-grid{grid-template-columns:1fr}}
+.feedback{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:15px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#eaf7ee;border:1px solid #bfe3c9}
+.feedback.no{background:#fdf0ef;border:1px solid #f2cfcb}
+.score{font:600 14px/1 var(--sans);color:var(--muted)}
+
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mc button{font:400 17px/1.3 var(--math);text-align:left;padding:12px 14px}
+.mc button.right{border-color:var(--sec);background:#eaf7ee}
+.mc button.wrong{border-color:var(--warn);background:#fdf0ef}
+@media (max-width:640px){.mc{grid-template-columns:1fr}}
+.task-f{font-family:var(--math);font-size:22px;text-align:center;padding:14px;background:#f7f6f2;border-radius:10px;margin-top:6px}
+.inline-input{font:17px var(--math);padding:8px 10px;border-radius:8px;border:1px solid var(--line);width:120px}
+
+/* ---------- Exercises ---------- */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ex-head h4{margin:0;font-size:16.5px}
+.tag-a,.tag-b,.tag-x{font:700 11.5px/1 var(--sans);letter-spacing:.06em;padding:5px 9px;border-radius:99px;text-transform:uppercase}
+.tag-a{background:#e8f0fa;color:var(--accent)}
+.tag-b{background:#f3ecff;color:var(--tan)}
+.tag-x{background:#fff1e0;color:#a35200}
+details.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.sol summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:8px}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);font-weight:700}
+details.sol[open] summary::before{content:"–"}
+details.sol .inner{padding:8px 0 2px}
+ol.sub{padding-left:22px;margin:8px 0}
+ol.sub>li{margin:4px 0}
+ol.alpha{list-style:lower-alpha}
+
+/* ---------- Checklist ---------- */
+.check{list-style:none;padding:0;margin:10px 0}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+.check li .lvl{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.check li .lvl button{padding:6px 9px;border:0;border-right:1px solid var(--line);border-radius:0;font-size:13px;background:#fff}
+.check li .lvl button:last-child{border-right:0}
+.check li .lvl button.on[data-v="0"]{background:#fde2e1}
+.check li .lvl button.on[data-v="1"]{background:#fff0c7}
+.check li .lvl button.on[data-v="2"]{background:#d3f0da}
+.check li .txt{flex:1;padding-top:3px}
+.check li .go{font-size:13px;white-space:nowrap;padding-top:5px}
+@media (max-width:640px){.check li{flex-wrap:wrap}.check li .txt{flex:1 1 100%;order:-1;padding-top:0}}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.kbd{font:600 13px/1 var(--sans);border:1px solid #b9c1cd;border-bottom-width:2px;border-radius:6px;padding:3px 7px;background:#fff;white-space:nowrap}
+code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#eef1f5;padding:2px 6px;border-radius:5px}
+.path{font-weight:600}
+.no-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.no-list span{background:#fff;border:1px solid #f2cfcb;color:var(--warn);text-decoration:line-through;padding:5px 12px;border-radius:99px;font-weight:600}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* ---------- Print ---------- */
+@media print{
+  nav.toc,.mobile-nav,#progress,.controls,.no-print{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{background:#fff;font-size:12pt}
+  .cover{background:#1f5fa8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section.chapter{break-before:page}
+  .box,.ex,.lab,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="layout">
+<nav class="toc" aria-label="Inhalt">
+  <div class="brand">Klausur 2 · Mathe EF<small>Differenzialrechnung · Buch Kap. 2</small></div>
+  <ol id="tocList">
+    <li><a href="#start"><span class="n">0</span>Überblick &amp; Lernplan</a></li>
+    <li><a href="#mittlere"><span class="n">1</span>Mittlere Änderungsrate</a></li>
+    <li><a href="#lokale"><span class="n">2</span>Lokale Änderungsrate &amp; h-Methode</a></li>
+    <li><a href="#grafisch"><span class="n">3</span>Grafisches Differenzieren</a></li>
+    <li><a href="#regeln"><span class="n">4</span>Ableitungsregeln</a></li>
+    <li><a href="#tangente"><span class="n">5</span>Tangente &amp; besondere Stellen</a></li>
+    <li><a href="#anwendung"><span class="n">6</span>Anwendungsaufgaben</a></li>
+    <li><a href="#cas"><span class="n">7</span>CAS (TI-Nspire)</a></li>
+    <li><a href="#uebung"><span class="n">8</span>Übungsaufgaben</a></li>
+    <li><a href="#check"><span class="n">9</span>Selbstcheck &amp; Operatoren</a></li>
+  </ol>
+  <div class="side-progress">Selbstcheck: <b id="sideScore">0 von 0</b> sicher
+    <div class="bar"><span id="sideBar"></span></div>
+  </div>
+</nav>
+
+<main>
+<div class="mobile-nav no-print">
+  <select id="mobileNav" aria-label="Kapitel wählen">
+    <option value="#start">0 · Überblick &amp; Lernplan</option>
+    <option value="#mittlere">1 · Mittlere Änderungsrate</option>
+    <option value="#lokale">2 · Lokale Änderungsrate &amp; h-Methode</option>
+    <option value="#grafisch">3 · Grafisches Differenzieren</option>
+    <option value="#regeln">4 · Ableitungsregeln</option>
+    <option value="#tangente">5 · Tangente &amp; besondere Stellen</option>
+    <option value="#anwendung">6 · Anwendungsaufgaben</option>
+    <option value="#cas">7 · CAS (TI-Nspire)</option>
+    <option value="#uebung">8 · Übungsaufgaben</option>
+    <option value="#check">9 · Selbstcheck &amp; Operatoren</option>
+  </select>
+</div>
+
+<header class="cover">
+  <svg class="deco" viewBox="0 0 400 300" aria-hidden="true">
+    <path d="M0 260 C 80 40, 160 40, 220 160 S 340 300, 400 40" fill="none" stroke="#fff" stroke-width="5"/>
+    <line x1="60" y1="210" x2="330" y2="20" stroke="#ffd8a8" stroke-width="4"/>
+    <circle cx="176" cy="96" r="9" fill="#ffd8a8"/>
+  </svg>
+  <div class="kicker">Mathematik EF · 2. Klausur</div>
+  <h1>Differenzialrechnung – alles für die Klausur</h1>
+  <p>Deine Lernbroschüre zu Kapitel 2 des Mathebuchs (S. 38–81): Erklärungen, Rechenwege, interaktive Grafiken, ein Ableitungs-Trainer und Übungsaufgaben mit Lösungen.</p>
+  <div class="chips">
+    <span>Mittlere Änderungsrate</span><span>h-Methode</span><span>Tangenten</span><span>Grafisches Ableiten</span><span>Ableitungsregeln</span><span>Anwendungen</span><span>CAS</span>
+  </div>
+</header>
+
+<!-- ===================================================== 0 -->
+<section class="chapter" id="start">
+  <div class="chapter-head"><div class="num">0</div><h2>Überblick: Was kommt dran?</h2></div>
+  <p class="lead">Die Themen deiner Lehrkraft, der Aufbau der Klausur und ein Plan, wie du am besten lernst.</p>
+
+  <div class="box klausur"><div class="label">Themen der 2. Klausur</div>
+    <ul>
+      <li><a href="#mittlere"><b>Mittlere Änderungsrate</b></a>: Differenzenquotient aufstellen und berechnen; Sekanten zeichnen, Steigung ablesen, Sekantengleichung aufstellen</li>
+      <li><a href="#lokale"><b>Lokale Änderungsrate</b></a>: von der mittleren zur lokalen Änderungsrate; Differentialquotient, Ableitung an einer Stelle mit der h-Methode; Tangenten zeichnen, Steigung ablesen, Tangentengleichung aufstellen</li>
+      <li><a href="#grafisch"><b>Grafisches Differenzieren</b></a>: Zusammenhang zwischen den Graphen von f und f′; Hoch- und Tiefpunkt, Sattelpunkt, Wendepunkt, steigend/fallend</li>
+      <li><a href="#regeln"><b>Ableitungsregeln</b></a>: Potenz-, Summen-, Faktorregel und ihre Kombination; Ableitung an einer Stelle mit der Ableitungsfunktion</li>
+      <li><a href="#anwendung"><b>Anwendungsaufgaben</b></a></li>
+    </ul>
+  </div>
+
+  <div class="box warn"><div class="label">Kommt nicht dran</div>
+    <div class="no-list"><span>Substitution</span><span>Vielfachheit der Nullstellen</span></div>
+    <p style="margin-top:10px">Beide stehen auf der Themenliste in Klammern und kommen in der Klausur nicht vor. Deshalb fehlen sie in dieser Broschüre. Gleichungen löst du hier nur durch <b>Ausklammern</b>, mit der <b>pq-Formel</b> oder in Teil B mit dem <b>CAS</b>.</p>
+  </div>
+
+  <h3>So ist die Klausur (wahrscheinlich) aufgebaut</h3>
+  <p>Deine Übungsklausuren sind so aufgebaut wie eine echte Klausur. Rechne mit diesem Aufbau:</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Teil</th><th>Hilfsmittel</th><th>Zeit</th><th class="c">Punkte</th><th>Typische Aufgaben</th></tr>
+    <tr><td><b>Teil A</b></td><td>keine (nur Zeichengeräte)</td><td>max. 20 min</td><td class="c">12</td><td>Ableitungen von Hand, Tangente, f′-Graph zuordnen/skizzieren, Änderungsrate aus Graph ablesen</td></tr>
+    <tr><td><b>Teil B</b></td><td>CAS, Formelsammlung</td><td>min. 70 min</td><td class="c">42</td><td>h-Methode, Tangente, Sachaufgabe mit Deutung im Sachzusammenhang</td></tr>
+  </table></div>
+
+  <div class="box tipp"><div class="label">Lernplan in 6 Schritten</div>
+    <ol class="steps">
+      <li><b>Selbstcheck ausfüllen</b> (<a href="#check">Kapitel 9</a>): ehrlich einschätzen, was du schon kannst. Der Balken links zeigt deinen Stand, er wird im Browser gespeichert.</li>
+      <li><b>Kapitel 1–6 durcharbeiten.</b> Jede <i>Merke</i>-Box solltest du in eigenen Worten erklären können. Probiere die interaktiven Grafiken aus.</li>
+      <li><b>Ableitungs-Trainer</b> (<a href="#trainer">Kapitel 4</a>): so lange, bis du 10 Aufgaben hintereinander richtig hast. Teil A ist ohne CAS!</li>
+      <li><b>Übungsaufgaben</b> (<a href="#uebung">Kapitel 8</a>) auf Papier lösen und die Lösung erst danach aufklappen.</li>
+      <li><b>Übungsklausuren 1–3</b> unter echten Bedingungen (90 Minuten) schreiben, mit dem Bewertungsbogen korrigieren und Fehler in die Fehlertabelle eintragen.</li>
+      <li><b>Am Abend vor der Klausur</b> nur noch Merke-Boxen, Operatoren und die <a href="#check">Checkliste</a> durchgehen. Nichts Neues mehr anfangen.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================== 1 -->
+<section class="chapter" id="mittlere">
+  <div class="chapter-head"><div class="num">1</div><h2>Mittlere Änderungsrate</h2></div>
+  <p class="lead">Wie stark ändert sich eine Größe <i>durchschnittlich</i> in einem Intervall? (Buch S. 40–45)</p>
+
+  <div class="box merke"><div class="label">Merke: Differenzenquotient</div>
+    <p>Die <b>mittlere Änderungsrate</b> von f im Intervall [a; b] ist der <b>Differenzenquotient</b></p>
+    <div class="display">m<sub>[a;b]</sub> = <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span></div>
+    <ul>
+      <li><b>Geometrisch:</b> die Steigung der <b>Sekante</b> durch P(a | f(a)) und Q(b | f(b)).</li>
+      <li><b>Im Sachzusammenhang:</b> die <b>durchschnittliche Änderung</b> pro Einheit, zum Beispiel die Durchschnittsgeschwindigkeit.</li>
+      <li><b>Einheit:</b> Einheit von f(x) <i>pro</i> Einheit von x, zum Beispiel km/min, m/s oder °C pro Stunde.</li>
+    </ul>
+  </div>
+
+  <h3>Mit einem Funktionsterm rechnen</h3>
+  <div class="box bsp"><div class="label">Beispiel (Kapiteltest 1c)</div>
+    <p>f(x) = 4 − 0,5x² im Intervall [2; 4]</p>
+    <div class="calc">
+      <div class="row">f(2) = 4 − 0,5 · 2² = 4 − 2 = 2</div>
+      <div class="row">f(4) = 4 − 0,5 · 4² = 4 − 8 = −4</div>
+      <div class="row">m<sub>[2;4]</sub> = <span class="frac"><span>f(4) − f(2)</span><span>4 − 2</span></span> = <span class="frac"><span>−4 − 2</span><span>2</span></span> = <span class="frac"><span>−6</span><span>2</span></span> = <b>−3</b></div>
+    </div>
+    <p>Im Intervall [2; 4] fällt der Graph im Mittel um 3 Einheiten pro x-Einheit.</p>
+  </div>
+  <div class="box warn"><div class="label">Achtung</div>
+    <ul>
+      <li>Im Zähler und im Nenner <b>dieselbe Reihenfolge</b>: oben f(b) − f(a), unten b − a.</li>
+      <li>Negative Zahlen <b>in Klammern</b> einsetzen: f(−1) bei x² ergibt (−1)² = 1, nicht −1. Aus 3 − (−1) wird 4.</li>
+    </ul>
+  </div>
+
+  <h3>Mit einer Tabelle rechnen (Sachaufgabe)</h3>
+  <div class="box bsp"><div class="label">Beispiel: Raketenstart (Arbeitsblatt)</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Zeit in min</th><td class="c">0:00</td><td class="c">0:20</td><td class="c">0:40</td><td class="c">1:00</td><td class="c">2:00</td><td class="c">6:00</td><td class="c">7:00</td><td class="c">8:00</td></tr>
+      <tr><th>Höhe in km</th><td class="c">0,0</td><td class="c">1,0</td><td class="c">4,3</td><td class="c">9,8</td><td class="c">40,8</td><td class="c">135,4</td><td class="c">134,5</td><td class="c">122,1</td></tr>
+    </table></div>
+    <div class="calc">
+      <div class="row">[1:00; 2:00]: m = <span class="frac"><span>40,8 − 9,8</span><span>2 − 1</span></span> = 31 <span class="frac"><span>km</span><span>min</span></span></div>
+      <div class="row">[6:00; 7:00]: m = <span class="frac"><span>134,5 − 135,4</span><span>7 − 6</span></span> = −0,9 <span class="frac"><span>km</span><span>min</span></span><span class="note">negativ: die Rakete sinkt</span></div>
+    </div>
+    <p><b>Deutung:</b> Zwischen der 1. und der 2. Minute steigt die Rakete durchschnittlich um 31 km pro Minute.</p>
+    <p><b>Sekunden umrechnen:</b> 0:20 min = <span class="frac"><span>20</span><span>60</span></span> min = <span class="frac"><span>1</span><span>3</span></span> min. Also ist im Intervall [0:20; 0:40] die mittlere Änderungsrate <span class="m">m = (4,3 − 1,0) : <span class="frac"><span>1</span><span>3</span></span> = 3,3 · 3 = 9,9 km/min</span>, das sind 9,9 · 60 = 594 km/h.</p>
+  </div>
+
+  <div class="box bsp"><div class="label">Beispiel: Oldtimerrennen (Arbeitsblatt, Aufgabe c)</div>
+    <p>Erlaubt sind höchstens 100 km/h. Laut Protokoll fährt der Wagen von 5,5 min (3,25 km) bis 6,0 min (4,15 km):</p>
+    <div class="calc"><div class="row">m = <span class="frac"><span>4,15 − 3,25</span><span>6,0 − 5,5</span></span> = <span class="frac"><span>0,9</span><span>0,5</span></span> = 1,8 <span class="frac"><span>km</span><span>min</span></span> = 1,8 · 60 <span class="frac"><span>km</span><span>h</span></span> = 108 <span class="frac"><span>km</span><span>h</span></span></div></div>
+    <p>Schon die <i>Durchschnittsgeschwindigkeit</i> liegt über 100 km/h. Also war der Wagen in diesem Zeitraum mindestens einmal mindestens 108 km/h schnell. Die Disqualifikation ist gerechtfertigt, ein Protest hat keine Aussicht auf Erfolg.</p>
+  </div>
+  <div class="box tipp"><div class="label">Tipp: Einheiten umrechnen</div>
+    <p>km/min → km/h: <b>· 60</b> &nbsp;·&nbsp; m/s → km/h: <b>· 3,6</b> &nbsp;·&nbsp; km/h → m/s: <b>: 3,6</b></p>
+  </div>
+
+  <h3>Sekante: zeichnen, Steigung ablesen, Gleichung aufstellen</h3>
+  <ol class="steps">
+    <li><b>Zeichnen:</b> Die Punkte P(a | f(a)) und Q(b | f(b)) auf dem Graphen markieren und eine Gerade durch beide Punkte ziehen, die über beide hinausreicht.</li>
+    <li><b>Steigung ablesen:</b> Ein Steigungsdreieck an die Gerade zeichnen: <span class="m">m = <span class="frac"><span>Δy</span><span>Δx</span></span></span>. Am besten Punkte nehmen, die genau auf Gitterpunkten liegen. Immer nach rechts gehen, dann nach oben (+) oder unten (−).</li>
+    <li><b>Gleichung:</b> mit der Punkt-Steigungs-Form <span class="m">y = m · (x − a) + f(a)</span> oder mit dem Ansatz <span class="m">y = m · x + c</span>, in den du einen der Punkte einsetzt.</li>
+  </ol>
+  <div class="box bsp"><div class="label">Beispiel (Kapiteltest 2)</div>
+    <p>f(x) = 3x² + 2x − 1, Sekante durch P(−1 | f(−1)) und Q(3 | f(3))</p>
+    <div class="calc">
+      <div class="row">f(−1) = 3 · 1 − 2 − 1 = 0 &nbsp;⇒&nbsp; P(−1 | 0)</div>
+      <div class="row">f(3) = 27 + 6 − 1 = 32 &nbsp;⇒&nbsp; Q(3 | 32)</div>
+      <div class="row">m = <span class="frac"><span>32 − 0</span><span>3 − (−1)</span></span> = <span class="frac"><span>32</span><span>4</span></span> = 8</div>
+      <div class="row">y = 8 · (x − (−1)) + 0 = <b>8x + 8</b><span class="note">Probe mit Q: 8 · 3 + 8 = 32 ✓</span></div>
+    </div>
+  </div>
+
+  <div class="lab" id="lab-sek">
+    <div class="lab-title">Interaktiv: Sekante</div>
+    <p style="margin-top:0">f(x) = 0,5x³ − 3x² + 4x + 1. Verschiebe a und b und beobachte die Sekantensteigung und das Steigungsdreieck.</p>
+    <svg class="plot" id="sekPlot" viewBox="0 0 640 400"></svg>
+    <div class="controls">
+      <label>a = <b id="sekAv">0</b> <input type="range" id="sekA" min="-1" max="5.5" step="0.5" value="0"></label>
+      <label>b = <b id="sekBv">3</b> <input type="range" id="sekB" min="-1" max="5.5" step="0.5" value="3"></label>
+    </div>
+    <div class="readout" id="sekOut"></div>
+    <div class="legend"><span style="--c:var(--f)">Graph von f</span><span style="--c:var(--sec)">Sekante</span><span style="--c:#f59f00">Steigungsdreieck</span></div>
+  </div>
+
+  <div class="box warn"><div class="label">Klausurfalle: m = 0</div>
+    <p>Ist die mittlere Änderungsrate 0, gilt nur <b>f(a) = f(b)</b>. Daraus folgt <b>nicht</b>, dass f konstant ist. Dazwischen kann der Graph steigen und fallen. Probiere oben a = 0 und b = 4 aus: m = 0, obwohl der Graph dazwischen einen Hoch- und einen Tiefpunkt hat. (Kam so in Übungsklausur 1 und 3 dran.)</p>
+  </div>
+
+  <div class="box klausur"><div class="label">Deuten im Sachzusammenhang: Satzbau</div>
+    <p><b>Zeitraum</b> + <b>Größe</b> + „durchschnittlich“ + <b>Zahl</b> + <b>Einheit mit „pro“</b> + <b>Richtung</b> (nimmt zu / ab)</p>
+    <p><i>„Zwischen der 2. und der 6. Minute nimmt die Wassermenge im Becken durchschnittlich um 12 Liter pro Minute zu.“</i></p>
+  </div>
+</section>
+
+<!-- ===================================================== 2 -->
+<section class="chapter" id="lokale">
+  <div class="chapter-head"><div class="num">2</div><h2>Lokale Änderungsrate &amp; h-Methode</h2></div>
+  <p class="lead">Wie schnell ist der Skifahrer <i>genau</i> 0,5 Sekunden nach dem Start? (Buch S. 46–57)</p>
+
+  <h3>Von der mittleren zur lokalen Änderungsrate</h3>
+  <p>Ein Tachometer zeigt keine Durchschnittsgeschwindigkeit, sondern die <b>Momentangeschwindigkeit</b>. Die Idee: Du berechnest die mittlere Änderungsrate auf immer <b>kleineren Intervallen</b> rund um t₀ und schaust, welcher Zahl sie sich nähert.</p>
+  <div class="box bsp"><div class="label">Beispiel: Skifahrt, s(t) = 2t², t₀ = 0,5 (Arbeitsblatt)</div>
+    <p>s(0,5) = 2 · 0,25 = 0,5. Mittlere Geschwindigkeiten: m<sub>[0;0,5]</sub> = 1 m/s und m<sub>[0,5;1]</sub> = 3 m/s.</p>
+    <div class="grid2">
+      <div class="tbl-wrap"><table>
+        <tr><th class="c">t</th><th class="c">s(t)</th><th class="c"><span class="frac"><span>s(t) − s(0,5)</span><span>t − 0,5</span></span></th></tr>
+        <tr><td class="c">0</td><td class="c">0</td><td class="c">1</td></tr>
+        <tr><td class="c">0,25</td><td class="c">0,125</td><td class="c">1,5</td></tr>
+        <tr><td class="c">0,4</td><td class="c">0,32</td><td class="c">1,8</td></tr>
+        <tr><td class="c">0,49</td><td class="c">0,4802</td><td class="c">1,98</td></tr>
+        <tr><td class="c">0,499</td><td class="c">0,498002</td><td class="c">1,998</td></tr>
+        <tr class="hl"><td class="c">0,4999</td><td class="c">0,49980002</td><td class="c">1,9998</td></tr>
+      </table></div>
+      <div class="tbl-wrap"><table>
+        <tr><th class="c">t</th><th class="c">s(t)</th><th class="c"><span class="frac"><span>s(t) − s(0,5)</span><span>t − 0,5</span></span></th></tr>
+        <tr><td class="c">1</td><td class="c">2</td><td class="c">3</td></tr>
+        <tr><td class="c">0,75</td><td class="c">1,125</td><td class="c">2,5</td></tr>
+        <tr><td class="c">0,6</td><td class="c">0,72</td><td class="c">2,2</td></tr>
+        <tr><td class="c">0,51</td><td class="c">0,5202</td><td class="c">2,02</td></tr>
+        <tr><td class="c">0,501</td><td class="c">0,502002</td><td class="c">2,002</td></tr>
+        <tr class="hl"><td class="c">0,5001</td><td class="c">0,50020002</td><td class="c">2,0002</td></tr>
+      </table></div>
+    </div>
+    <p><b>Beobachtung:</b> Von links und von rechts nähern sich die Differenzenquotienten der Zahl <b>2</b>. Für t = 0,5 selbst kann man den Differenzenquotienten <b>nicht</b> berechnen, weil dann im Nenner 0 steht (0 : 0 ist nicht definiert).</p>
+    <p><b>Ergebnis:</b> Eine halbe Sekunde nach dem Start ist der Läufer 2 m/s schnell.</p>
+  </div>
+
+  <div class="lab" id="lab-lim">
+    <div class="lab-title">Interaktiv: Aus der Sekante wird die Tangente</div>
+    <p style="margin-top:0">s(t) = 2t², fester Punkt P(0,5 | 0,5). Ziehe t immer näher an 0,5 heran.</p>
+    <svg class="plot" id="limPlot" viewBox="0 0 640 400"></svg>
+    <div class="controls">
+      <label>t = <b id="limTv">1</b> <input type="range" id="limT" min="0" max="1.2" step="0.0001" value="1"></label>
+      <span class="seg" id="limBtns"></span>
+      <label><input type="checkbox" id="limTan"> Tangente zeigen</label>
+    </div>
+    <div class="readout" id="limOut"></div>
+    <div class="legend"><span style="--c:var(--f)">s(t) = 2t²</span><span style="--c:var(--sec)">Sekante durch P und Q</span><span style="--c:var(--tan)">Tangente in P (Steigung 2)</span></div>
+  </div>
+
+  <div class="box merke"><div class="label">Merke: lokale Änderungsrate = Ableitung</div>
+    <p>Nähert sich der Differenzenquotient für x → x₀ einer festen Zahl (dem <b>Grenzwert</b>), heißt sie <b>lokale Änderungsrate</b> oder <b>Ableitung von f an der Stelle x₀</b>. Der Grenzwert heißt auch <b>Differentialquotient</b>.</p>
+    <div class="display">f′(x₀) = <span class="lim">lim<small>x → x₀</small></span><span class="frac"><span>f(x) − f(x₀)</span><span>x − x₀</span></span> &nbsp;=&nbsp; <span class="lim">lim<small>h → 0</small></span><span class="frac"><span>f(x₀ + h) − f(x₀)</span><span>h</span></span></div>
+    <ul>
+      <li><b>Geometrisch:</b> die Steigung der <b>Tangente</b> im Punkt P(x₀ | f(x₀)). Die Sekanten durch P nähern sich dieser Tangente beliebig an.</li>
+      <li><b>Im Sachzusammenhang:</b> die <b>momentane Änderungsrate</b>, zum Beispiel die Momentangeschwindigkeit. Die Einheit ist dieselbe wie bei der mittleren Änderungsrate.</li>
+    </ul>
+  </div>
+
+  <h3>Die h-Methode Schritt für Schritt</h3>
+  <ol class="steps">
+    <li><b>f(x₀) berechnen</b> und <b>f(x₀ + h) aufschreiben</b>. Ausmultiplizieren mit der binomischen Formel. Der Vorfaktor wird mit <i>jedem</i> Summanden multipliziert, also Klammern setzen!</li>
+    <li><b>Differenzenquotient bilden</b> und den Zähler zusammenfassen. Alle Terme ohne h heben sich auf, jeder übrige Summand enthält h.</li>
+    <li><b>h ausklammern und kürzen.</b> Das ist erlaubt, weil h ≠ 0 ist.</li>
+    <li><b>Grenzwert bilden</b> für h → 0: Alle Terme mit h werden 0.</li>
+  </ol>
+
+  <div class="box bsp"><div class="label">Beispiel 1: f(x) = x² an der Stelle 3 (Buch S. 54)</div>
+    <div class="calc"><div class="row"><span class="frac"><span>f(3 + h) − f(3)</span><span>h</span></span> = <span class="frac"><span>(3 + h)² − 3²</span><span>h</span></span> = <span class="frac"><span>9 + 6h + h² − 9</span><span>h</span></span> = <span class="frac"><span>h(6 + h)</span><span>h</span></span> = 6 + h &nbsp;⇒&nbsp; f′(3) = <span class="lim">lim<small>h → 0</small></span>(6 + h) = <b>6</b></div></div>
+  </div>
+
+  <div class="box bsp"><div class="label">Beispiel 2: f(x) = 3 − x² an der Stelle 2 (Kapiteltest 3)</div>
+    <div class="calc">
+      <div class="row">f(2) = 3 − 4 = −1</div>
+      <div class="row">f(2 + h) = 3 − (2 + h)² = 3 − (4 + 4h + h²) = −1 − 4h − h²<span class="note">Klammer! Das Minus gilt für alle drei Summanden.</span></div>
+      <div class="row"><span class="frac"><span>f(2 + h) − f(2)</span><span>h</span></span> = <span class="frac"><span>−1 − 4h − h² − (−1)</span><span>h</span></span> = <span class="frac"><span>−4h − h²</span><span>h</span></span> = <span class="frac"><span>h(−4 − h)</span><span>h</span></span> = −4 − h</div>
+      <div class="row">f′(2) = <span class="lim">lim<small>h → 0</small></span>(−4 − h) = <b>−4</b></div>
+    </div>
+  </div>
+
+  <div class="box bsp"><div class="label">Beispiel 3: an einer beliebigen Stelle x₀, f(x) = 2x² − 3x</div>
+    <div class="calc">
+      <div class="row">f(x₀ + h) = 2(x₀ + h)² − 3(x₀ + h) = 2x₀² + 4x₀h + 2h² − 3x₀ − 3h</div>
+      <div class="row"><span class="frac"><span>f(x₀ + h) − f(x₀)</span><span>h</span></span> = <span class="frac"><span>2x₀² + 4x₀h + 2h² − 3x₀ − 3h − (2x₀² − 3x₀)</span><span>h</span></span> = <span class="frac"><span>4x₀h + 2h² − 3h</span><span>h</span></span> = 4x₀ + 2h − 3</div>
+      <div class="row">f′(x₀) = <span class="lim">lim<small>h → 0</small></span>(4x₀ + 2h − 3) = <b>4x₀ − 3</b><span class="note">damit z. B. f′(1) = 1, f′(2) = 5</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box tipp"><div class="label">Formeln, die du brauchst</div>
+      <p class="m">(a + h)² = a² + 2ah + h²</p>
+      <p class="m">(a − h)² = a² − 2ah + h²</p>
+      <p class="m">(a + h)³ = a³ + 3a²h + 3ah² + h³</p>
+      <p class="m">(a + b)(a − b) = a² − b²</p>
+    </div>
+    <div class="box warn"><div class="label">Typische Fehler</div>
+      <ul>
+        <li>„h = 0 einsetzen“, <b>bevor</b> gekürzt wurde. Schreibe immer <b>lim</b> oder „für h → 0“, nie „für h = 0“.</li>
+        <li>f(x₀) nicht abgezogen. Bleibt im Zähler ein Term ohne h stehen, ist ein Fehler passiert.</li>
+        <li>Minus vor der Klammer nicht auf alle Summanden verteilt.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box klausur"><div class="label">Klausurtipp</div>
+    <p>Mache die <b>Probe mit den Ableitungsregeln</b> (<a href="#regeln">Kapitel 4</a>): 3 − x² ergibt −2x, also f′(2) = −4 ✓. In der Klausur zählt aber nur der vollständige Rechenweg mit der h-Methode, sie gibt bis zu 5 Punkte.</p>
+    <p><b>Alternative (x − x₀)-Schreibweise</b> (Kapiteltest 4a), f(x) = 3x²: &nbsp;<span class="m"><span class="frac"><span>3x² − 3x₀²</span><span>x − x₀</span></span> = <span class="frac"><span>3(x + x₀)(x − x₀)</span><span>x − x₀</span></span> = 3(x + x₀) → 6x₀</span> für x → x₀ (3. binomische Formel).</p>
+  </div>
+
+  <h3>Tangente: zeichnen, Steigung ablesen, Gleichung aufstellen</h3>
+  <ul>
+    <li><b>Zeichnen:</b> Das Geodreieck so anlegen, dass es den Graphen im Punkt P nur <b>berührt</b> und sich in der Nähe von P an den Graphen „schmiegt“, ohne ihn zu schneiden.</li>
+    <li><b>Steigung ablesen:</b> Das Steigungsdreieck an die <b>Tangente</b> zeichnen (nicht an den Graphen!): <span class="m">m = Δy / Δx</span>. In Hoch- und Tiefpunkten ist die Tangente waagerecht, also m = 0.</li>
+    <li><b>Gleichung:</b> <span class="m">y = f′(x₀) · (x − x₀) + f(x₀)</span> → das ausführliche Rezept steht in <a href="#tangente">Kapitel 5</a>.</li>
+  </ul>
+  <div class="box bsp"><div class="label">Beispiel</div>
+    <p>f(x) = 3 − x², x₀ = 2: f(2) = −1 und f′(2) = −4 (siehe oben).</p>
+    <p class="m">t: y = −4 · (x − 2) + (−1) = −4x + 8 − 1 = <b>−4x + 7</b> &nbsp; (Probe: −4 · 2 + 7 = −1 ✓)</p>
+  </div>
+
+  <div class="box cas extra"><div class="label">Zusatz: Differenzierbarkeit (kam in den Übungsklausuren vor)</div>
+    <p>f ist an der Stelle x₀ <b>differenzierbar</b>, wenn der Grenzwert des Differenzenquotienten existiert. Nicht differenzierbar ist f zum Beispiel bei einem <b>Knick</b>, einem <b>Sprung</b> oder einer <b>senkrechten Tangente</b>.</p>
+    <p><b>Beispiel:</b> g(x) = |x − 2| hat bei x = 2 einen Knick. Von links ist jeder Differenzenquotient −1, von rechts +1. Es gibt keinen gemeinsamen Grenzwert, also ist g an der Stelle 2 nicht differenzierbar.</p>
+  </div>
+</section>
+
+<!-- ===================================================== 3 -->
+<section class="chapter" id="grafisch">
+  <div class="chapter-head"><div class="num">3</div><h2>Grafisches Differenzieren</h2></div>
+  <p class="lead">Aus dem Graphen von f den Graphen von f′ skizzieren und umgekehrt. (Buch S. 58–63)</p>
+
+  <div class="box merke"><div class="label">Merke: Ableitungsfunktion</div>
+    <p>Die Funktion <b>f′</b>, die jeder Stelle x die Steigung f′(x) des Graphen von f zuordnet, heißt <b>Ableitungsfunktion</b>. Der Graph von f′ zeigt also an jeder Stelle, <b>wie steil</b> f dort ist. Wie hoch f liegt, sieht man an f′ nicht.</p>
+  </div>
+
+  <h3>Die Begriffe und was sie für f′ bedeuten</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Begriff</th><th>Am Graphen von <span class="ff">f</span></th><th>Am Graphen von <span class="fp">f′</span></th></tr>
+    <tr><td><b>steigend</b></td><td>Von links nach rechts geht der Graph nach oben.</td><td>f′(x) &gt; 0: oberhalb der x-Achse</td></tr>
+    <tr><td><b>fallend</b></td><td>Von links nach rechts geht der Graph nach unten.</td><td>f′(x) &lt; 0: unterhalb der x-Achse</td></tr>
+    <tr><td><b>Hochpunkt (HP)</b></td><td>Erst steigt f, dann fällt f; waagerechte Tangente</td><td>Nullstelle mit Vorzeichenwechsel von <b>+ nach −</b></td></tr>
+    <tr><td><b>Tiefpunkt (TP)</b></td><td>Erst fällt f, dann steigt f; waagerechte Tangente</td><td>Nullstelle mit Vorzeichenwechsel von <b>− nach +</b></td></tr>
+    <tr><td><b>Sattelpunkt (SP)</b></td><td>Waagerechte Tangente, aber f steigt (bzw. fällt) auf beiden Seiten weiter</td><td>Nullstelle <b>ohne</b> Vorzeichenwechsel: f′ berührt die x-Achse</td></tr>
+    <tr><td><b>Wendepunkt (WP)</b></td><td>Der Graph wechselt von einer Links- in eine Rechtskurve (oder umgekehrt). Dort ist f am <b>steilsten</b> bzw. am <b>flachsten</b>.</td><td><b>Hochpunkt oder Tiefpunkt</b> von f′</td></tr>
+  </table></div>
+  <p>Ein Sattelpunkt ist ein besonderer Wendepunkt, nämlich einer mit waagerechter Tangente. <b>Links-/Rechtskurve:</b> Stell dir vor, du fährst den Graphen von links nach rechts mit dem Fahrrad ab. Musst du nach links lenken, ist es eine Linkskurve.</p>
+
+  <div class="box merke"><div class="label">Grafisch ableiten in 4 Schritten (Buch S. 58)</div>
+    <ol class="steps">
+      <li>Stellen mit <b>waagerechter Tangente</b> (HP, TP, SP) markieren. Dort hat f′ seine <b>Nullstellen</b>.</li>
+      <li>Bereiche bestimmen, in denen f <b>steigt</b> (f′ oberhalb der x-Achse) oder <b>fällt</b> (f′ unterhalb).</li>
+      <li><b>Wendestellen</b> (steilste bzw. flachste Stelle) als <b>Hoch- oder Tiefpunkte von f′</b> einzeichnen. Die Steigung dort grob mit einem Steigungsdreieck schätzen.</li>
+      <li>Alles zu einem <b>glatten Graphen</b> verbinden.</li>
+    </ol>
+  </div>
+
+  <div class="lab" id="lab-graf">
+    <div class="lab-title">Interaktiv: Geodreieck-Methode wie auf dem Arbeitsblatt</div>
+    <p style="margin-top:0">Verschiebe x₀. Die Tangente zeigt die Steigung von f, der orangefarbene Punkt ist (x₀ | f′(x₀)). Mit „Spur“ entsteht der Graph von f′ Punkt für Punkt.</p>
+    <div class="controls" style="margin-top:0">
+      <label>Funktion <select id="grafFn"></select></label>
+    </div>
+    <svg class="plot" id="grafPlot" viewBox="0 0 640 420"></svg>
+    <div class="controls">
+      <label>x₀ = <b id="grafXv">0</b> <input type="range" id="grafX" min="-3" max="5" step="0.01" value="0"></label>
+      <label><input type="checkbox" id="grafTrace" checked> Spur</label>
+      <label><input type="checkbox" id="grafFull"> ganzen Graphen von f′ zeigen</label>
+      <label><input type="checkbox" id="grafSpecial"> besondere Punkte</label>
+      <button id="grafClear" type="button">Spur löschen</button>
+    </div>
+    <div class="readout" id="grafOut"></div>
+    <div class="status" id="grafStatus"></div>
+    <div class="legend"><span style="--c:var(--f)">f</span><span style="--c:var(--fp)">f′</span><span style="--c:var(--tan)">Tangente</span><span style="--c:#f59f00">Steigungsdreieck (Δx = 1)</span></div>
+  </div>
+
+  <div class="box tipp"><div class="label">Schnelle Kontrolle: der Grad</div>
+    <p>Hat eine ganzrationale Funktion f den Grad n, dann hat f′ den Grad <b>n − 1</b>:</p>
+    <p>Gerade → waagerechte Gerade (konstant) &nbsp;·&nbsp; Parabel → Gerade &nbsp;·&nbsp; Funktion 3. Grades → Parabel &nbsp;·&nbsp; Funktion 4. Grades → Funktion 3. Grades</p>
+  </div>
+
+  <h3>Umgekehrt: vom Graphen von f′ auf f schließen</h3>
+  <p>So war es in Übungsklausur 2, Aufgabe 2: Gegeben ist der Graph von f′, gesucht sind Aussagen über f.</p>
+  <ul>
+    <li>f′ oberhalb der x-Achse → f <b>steigt</b> dort. f′ unterhalb → f <b>fällt</b>.</li>
+    <li>Nullstelle von f′ mit Vorzeichenwechsel von + nach −: <b>Hochpunkt</b> von f. Vorzeichenwechsel von − nach +: <b>Tiefpunkt</b> von f.</li>
+    <li>Nullstelle von f′ ohne Vorzeichenwechsel → <b>Sattelpunkt</b> von f.</li>
+    <li>Hoch- oder Tiefpunkt von f′ → <b>Wendepunkt</b> von f.</li>
+    <li>Die Höhe von f ist frei wählbar, weil f + c dieselbe Ableitung hat. Deshalb heißt es in der Aufgabe „Skizziere eine <i>mögliche</i> Funktion f“.</li>
+  </ul>
+
+  <div class="box warn"><div class="label">Die zwei häufigsten Fehler</div>
+    <ul>
+      <li>Die <b>Nullstellen von f</b> mit den Nullstellen von f′ verwechseln. f′ hat seine Nullstellen dort, wo f eine <b>waagerechte Tangente</b> hat, nicht dort, wo f die x-Achse schneidet!</li>
+      <li>f′ einfach als verschobene Kopie von f zeichnen. Frage dich an jeder Stelle: <i>Wie steil ist f hier?</i></li>
+    </ul>
+  </div>
+
+  <h3 id="zuordnen">Training: Welcher Graph gehört zu f′?</h3>
+  <div class="lab" id="lab-zuo">
+    <div class="lab-title">Interaktiv: Zuordnen und begründen</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <p style="margin:0">Oben siehst du den Graphen von <span class="ff">f</span>. Klicke auf den Graphen, der zu <span class="fp">f′</span> gehört.</p>
+      <span class="score" id="zuoScore"></span>
+    </div>
+    <svg class="plot" id="zuoF" viewBox="0 0 640 300" style="margin-top:10px"></svg>
+    <div class="quiz-grid" id="zuoOpts"></div>
+    <div class="feedback" id="zuoFb"></div>
+    <div class="controls"><button class="primary" id="zuoNext" type="button">Neue Aufgabe</button></div>
+  </div>
+  <div class="box klausur"><div class="label">So begründest du in der Klausur</div>
+    <p>Entscheide zuerst mit den <b>Nullstellen von f′</b> (an den Extremstellen von f) und dann mit dem <b>Vorzeichen von f′</b> (steigt f oder fällt f?). Begründe auch, warum <b>jeder andere</b> Graph nicht passt.</p>
+    <p><i>„Graph C gehört zu f′, weil f bei x = −1 und x = 1 Extremstellen hat, f′ dort also Nullstellen hat, und weil f für x &lt; −1 steigt, f′ dort also positiv ist. Graph A passt nicht, weil er für x &lt; −1 negativ ist. Graph B passt nicht, weil seine Nullstellen bei 0 und 2 liegen.“</i></p>
+  </div>
+</section>
+
+<!-- ===================================================== 4 -->
+<section class="chapter" id="regeln">
+  <div class="chapter-head"><div class="num">4</div><h2>Ableitungsregeln</h2></div>
+  <p class="lead">Ableiten ohne Grenzwert, schnell und sicher. Laut deiner Lehrkraft musst du das „mit und ohne CAS“ können. (Buch S. 64–69)</p>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>Regel</th><th>Formel</th><th>Merksatz</th><th>Beispiel</th></tr>
+    <tr><td><b>Potenzregel</b></td><td class="m">f(x) = xⁿ ⇒ f′(x) = n · xⁿ⁻¹</td><td>Exponent nach vorne, Exponent minus 1</td><td class="m">x⁵ → 5x⁴ &nbsp; x → 1</td></tr>
+    <tr><td><b>Faktorregel</b></td><td class="m">f(x) = k · u(x) ⇒ f′(x) = k · u′(x)</td><td>Der Vorfaktor bleibt stehen.</td><td class="m">3x⁶ → 18x⁵</td></tr>
+    <tr><td><b>Summenregel</b></td><td class="m">f(x) = u(x) + v(x) ⇒ f′(x) = u′(x) + v′(x)</td><td>Summanden einzeln ableiten</td><td class="m">x³ + 3x → 3x² + 3</td></tr>
+    <tr><td><b>Konstantenregel</b></td><td class="m">f(x) = c ⇒ f′(x) = 0</td><td>Ein konstanter Summand fällt weg.</td><td class="m">x² + 7 → 2x</td></tr>
+  </table></div>
+
+  <div class="box bsp"><div class="label">Regeln kombinieren</div>
+    <div class="calc">
+      <div class="row">f(x) = 4x³ − 5x² + 2x − 7 &nbsp;⇒&nbsp; f′(x) = 12x² − 10x + 2</div>
+      <div class="row">f(x) = <span class="frac"><span>1</span><span>3</span></span>x⁶ + 5x &nbsp;⇒&nbsp; f′(x) = 2x⁵ + 5<span class="note">6 · ⅓ = 2</span></div>
+      <div class="row">f(x) = <span class="frac"><span>1</span><span>4</span></span>x⁴ + x³ − x² &nbsp;⇒&nbsp; f′(x) = x³ + 3x² − 2x</div>
+      <div class="row">f(x) = 0,5x⁴ − 3x³ &nbsp;⇒&nbsp; f′(x) = 2x³ − 9x²</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box merke"><div class="label">Erst ausmultiplizieren, dann ableiten</div>
+      <p>Produkte und Klammern mit Potenz leitest du <b>nicht</b> Faktor für Faktor ab:</p>
+      <div class="calc">
+        <div class="row">(x − 3)² + 8 = x² − 6x + 17 → 2x − 6</div>
+        <div class="row">(2x − 3)² = 4x² − 12x + 9 → 8x − 12</div>
+        <div class="row">(x + 2)(3x − 1) = 3x² + 5x − 2 → 6x + 5</div>
+      </div>
+    </div>
+    <div class="box merke"><div class="label">Andere Variablen &amp; Parameter</div>
+      <p>Abgeleitet wird nach der Variablen der Funktion (x, t, r, …). Zahlen wie π und Parameter wie a bleiben stehen.</p>
+      <div class="calc">
+        <div class="row">h(t) = 2t⁴ − 3t → h′(t) = 8t³ − 3</div>
+        <div class="row">A(r) = π r² + 2r → A′(r) = 2π r + 2</div>
+        <div class="row">V(r) = <span class="frac"><span>4</span><span>3</span></span>π r³ → V′(r) = 4π r²</div>
+        <div class="row">f(x) = x² + a·x → f′(x) = 2x + a</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Ableitung an einer Stelle mit der Ableitungsfunktion</h3>
+  <p>Erst <b>f′(x) allgemein</b> bestimmen, dann die Stelle <b>einsetzen</b>. Negative Zahlen in Klammern!</p>
+  <div class="box bsp"><div class="label">Beispiele (Kapiteltest 7)</div>
+    <div class="calc">
+      <div class="row">f(x) = <span class="frac"><span>1</span><span>3</span></span>x⁶ + 5x: &nbsp; f′(x) = 2x⁵ + 5, &nbsp; f′(2) = 2 · 32 + 5 = <b>69</b></div>
+      <div class="row">f(x) = <span class="frac"><span>1</span><span>4</span></span>x⁴ + x³ − x²: &nbsp; f′(x) = x³ + 3x² − 2x, &nbsp; f′(−2) = (−8) + 3 · 4 − 2 · (−2) = −8 + 12 + 4 = <b>8</b></div>
+      <div class="row">f(x) = x² + a·x: &nbsp; f′(x) = 2x + a, &nbsp; f′(5) = <b>10 + a</b></div>
+    </div>
+  </div>
+
+  <div class="box warn"><div class="label">Häufige Fehler</div>
+    <ul>
+      <li>Ein x ohne Exponent: <b>5x wird zu 5</b>, nicht zu 5x und nicht zu 0.</li>
+      <li>Den Vorfaktor vergessen: <b>3x² wird zu 6x</b>, nicht zu 2x.</li>
+      <li>Den Exponenten nicht verringert: x³ wird zu 3x², nicht zu 3x³.</li>
+      <li>Die Konstante stehen gelassen: Aus −7 wird 0.</li>
+      <li>Klammern mit Potenz <b>vorher ausmultiplizieren</b>: (x + 1)² = x² + 2x + 1, abgeleitet also 2x + 2.</li>
+    </ul>
+  </div>
+
+  <div class="lab" id="trainer">
+    <div class="lab-title">Interaktiv: Ableitungs-Trainer (ohne CAS!)</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="seg" id="trMode"><button type="button" data-m="fn" class="on">f′(x) bestimmen</button><button type="button" data-m="val">f′(x₀) berechnen</button></span>
+      <span class="score" id="trScore"></span>
+    </div>
+    <p id="trPrompt" style="margin:14px 0 0"></p>
+    <div class="task-f" id="trTask"></div>
+    <div id="trAnswer"></div>
+    <div class="feedback" id="trFb"></div>
+    <div class="controls"><button class="primary" id="trNext" type="button">Nächste Aufgabe</button></div>
+  </div>
+</section>
+
+<!-- ===================================================== 5 -->
+<section class="chapter" id="tangente">
+  <div class="chapter-head"><div class="num">5</div><h2>Tangente &amp; besondere Stellen</h2></div>
+  <p class="lead">Mit der Ableitung Geradengleichungen aufstellen und Stellen mit einer bestimmten Steigung finden. (Buch S. 70–75)</p>
+
+  <div class="box merke"><div class="label">Merke: Tangentengleichung im Punkt P(x₀ | f(x₀))</div>
+    <div class="display">t: &nbsp; y = f′(x₀) · (x − x₀) + f(x₀)</div>
+  </div>
+  <ol class="steps">
+    <li><b>y-Wert</b> des Punktes berechnen: f(x₀).</li>
+    <li><b>Ableitung</b> f′(x) bilden und die <b>Steigung</b> m = f′(x₀) berechnen.</li>
+    <li><b>Einsetzen</b> in y = m · (x − x₀) + f(x₀) und auf die Form y = m · x + c bringen. Alternativ: y = m · x + c ansetzen und P einsetzen, um c zu bestimmen.</li>
+    <li><b>Probe:</b> Liegt P auf der Geraden?</li>
+  </ol>
+  <div class="box bsp"><div class="label">Beispiel</div>
+    <p>f(x) = x³ − 3x + 1, Tangente an der Stelle x₀ = 2</p>
+    <div class="calc">
+      <div class="row">① f(2) = 8 − 6 + 1 = 3 &nbsp;⇒&nbsp; P(2 | 3)</div>
+      <div class="row">② f′(x) = 3x² − 3, &nbsp; m = f′(2) = 12 − 3 = 9</div>
+      <div class="row">③ y = 9 · (x − 2) + 3 = 9x − 18 + 3 = <b>9x − 15</b></div>
+      <div class="row">④ Probe: 9 · 2 − 15 = 3 ✓</div>
+    </div>
+  </div>
+
+  <h3>Waagerechte Tangente und Stellen mit vorgegebener Steigung</h3>
+  <ul>
+    <li><b>Waagerechte Tangente:</b> Löse <span class="m">f′(x) = 0</span>. An diesen Stellen kann ein Hoch-, Tief- oder Sattelpunkt liegen.</li>
+    <li><b>Art des Punktes:</b> Prüfe das Vorzeichen von f′ links und rechts (Vorzeichenwechsel, siehe <a href="#grafisch">Kapitel 3</a>).</li>
+    <li><b>Tangente parallel zu einer Geraden mit Steigung m:</b> Löse <span class="m">f′(x) = m</span>. Parallel heißt: gleiche Steigung.</li>
+    <li>Danach den <b>y-Wert</b> mit f (nicht mit f′!) berechnen, wenn nach Punkten gefragt ist.</li>
+  </ul>
+  <div class="box bsp"><div class="label">Beispiel (Fortsetzung): f(x) = x³ − 3x + 1</div>
+    <div class="calc">
+      <div class="row"><b>Waagerechte Tangenten:</b> 3x² − 3 = 0 &nbsp;⇒&nbsp; x² = 1 &nbsp;⇒&nbsp; x = −1 oder x = 1</div>
+      <div class="row">f(−1) = −1 + 3 + 1 = 3, &nbsp; f(1) = 1 − 3 + 1 = −1</div>
+      <div class="row">f′(−2) = 9 &gt; 0, &nbsp; f′(0) = −3 &lt; 0, &nbsp; f′(2) = 9 &gt; 0</div>
+      <div class="row">⇒ bei −1 VZW von + nach −: <b>HP(−1 | 3)</b>; &nbsp; bei 1 VZW von − nach +: <b>TP(1 | −1)</b></div>
+      <div class="row"><b>Parallel zu y = 9x + 4:</b> 3x² − 3 = 9 &nbsp;⇒&nbsp; x² = 4 &nbsp;⇒&nbsp; x = −2 oder x = 2</div>
+    </div>
+  </div>
+  <div class="box tipp"><div class="label">Gleichungen ohne CAS lösen (Teil A)</div>
+    <ul>
+      <li><b>Ausklammern</b>, wenn kein Absolutglied da ist: 3x² − 6x = 0 ⇒ 3x · (x − 2) = 0 ⇒ x = 0 oder x = 2 (ein Produkt ist 0, wenn ein Faktor 0 ist).</li>
+      <li><b>pq-Formel</b> für x² + px + q = 0: <span class="m">x = −<span class="frac"><span>p</span><span>2</span></span> ± √( (<span class="frac"><span>p</span><span>2</span></span>)² − q )</span>. Vorher durch den Faktor vor x² teilen!</li>
+      <li>Beispiel: x² − 2x − 3 = 0 ⇒ x = 1 ± √(1 + 3) = 1 ± 2 ⇒ x = −1 oder x = 3.</li>
+    </ul>
+  </div>
+
+  <div class="box cas extra"><div class="label">Zusatz: Normale und Steigungswinkel</div>
+    <p>Sie stehen nicht ausdrücklich auf der Themenliste, kamen aber im Kapiteltest und in allen drei Übungsklausuren vor. Kurz mitlernen lohnt sich.</p>
+    <p><b>Normale:</b> die Gerade, die im Punkt P <b>senkrecht</b> auf der Tangente steht. Für die Steigungen gilt m<sub>t</sub> · m<sub>n</sub> = −1, also</p>
+    <div class="display">n: &nbsp; y = −<span class="frac"><span>1</span><span>f′(x₀)</span></span> · (x − x₀) + f(x₀)</div>
+    <p>Beispiel oben: m<sub>n</sub> = −<span class="frac"><span>1</span><span>9</span></span>, also n: y = −<span class="frac"><span>1</span><span>9</span></span>(x − 2) + 3 = −<span class="frac"><span>1</span><span>9</span></span>x + <span class="frac"><span>29</span><span>9</span></span>. Ist f′(x₀) = 0 (waagerechte Tangente), dann ist die Normale senkrecht: x = x₀.</p>
+    <p><b>Steigungswinkel:</b> tan(α) = f′(x₀) ⇒ α = tan⁻¹(f′(x₀)). Den Taschenrechner auf <b>Grad (DEG)</b> stellen! Beispiel: f′(2) = 9 ⇒ α = tan⁻¹(9) ≈ 83,66°. Bei negativer Steigung wird α negativ. Umgekehrt gilt bei einem gegebenen Winkel von 45°: f′(x) = tan(45°) = 1.</p>
+  </div>
+</section>
+
+<!-- ===================================================== 6 -->
+<section class="chapter" id="anwendung">
+  <div class="chapter-head"><div class="num">6</div><h2>Anwendungsaufgaben</h2></div>
+  <p class="lead">Sachaufgaben sind der größte Block in Teil B. Es kommen fast immer dieselben Fragetypen. Wer den passenden Ansatz kennt, löst sie routiniert.</p>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>Zusammenhang</th><th>mittlere Änderungsrate</th><th>lokale Änderungsrate</th></tr>
+    <tr><td>Zeit → zurückgelegter Weg</td><td>Durchschnittsgeschwindigkeit</td><td>Momentangeschwindigkeit</td></tr>
+    <tr><td>Zeit → Geschwindigkeit</td><td>Durchschnittsbeschleunigung</td><td>Momentanbeschleunigung</td></tr>
+    <tr><td>Zeit → Höhe / Temperatur / Menge</td><td>durchschnittliche Steig- / Änderungsrate</td><td>momentane Steig- / Änderungsrate</td></tr>
+    <tr><td>Zeit → Wassermenge</td><td>durchschnittliche Zuflussgeschwindigkeit</td><td>momentane Zuflussgeschwindigkeit</td></tr>
+  </table></div>
+
+  <h3>Frage erkennen → Ansatz aufschreiben</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Die Aufgabe fragt …</th><th>Ansatz</th></tr>
+    <tr><td>Wert der Größe zum Zeitpunkt t₀ („Wie hoch …?“, „Wie warm …?“)</td><td class="m">f(t₀) berechnen</td></tr>
+    <tr><td>durchschnittliche Änderung im Zeitraum [a; b]</td><td class="m">(f(b) − f(a)) / (b − a)</td></tr>
+    <tr><td>momentane Änderung zum Zeitpunkt t₀ („Wie schnell in diesem Moment?“)</td><td class="m">f′(t₀) berechnen</td></tr>
+    <tr><td>Wann hat die Größe den Wert W?</td><td class="m">f(t) = W lösen, Lösungen mit dem Definitionsbereich abgleichen</td></tr>
+    <tr><td>Wann ändert sich die Größe mit der Rate R?</td><td class="m">f′(t) = R lösen</td></tr>
+    <tr><td>Wann ist die Größe am größten / kleinsten?</td><td class="m">f′(t) = 0 lösen, VZW prüfen <b>und Randwerte</b> vergleichen</td></tr>
+    <tr><td>Wann steigt / fällt die Größe?</td><td class="m">f′(t) &gt; 0 bzw. f′(t) &lt; 0</td></tr>
+    <tr><td>Wann steigt die Größe <b>am schnellsten</b>?</td><td class="m">Hochpunkt von f′ (= Wendestelle von f)</td></tr>
+    <tr><td>„Ab jetzt geht es linear weiter“ / „gleichmäßig mit der momentanen Rate“</td><td class="m">Tangente: y = f′(t₀)(t − t₀) + f(t₀)</td></tr>
+  </table></div>
+
+  <div class="grid2">
+    <div class="box klausur"><div class="label">Deuten: mittlere Änderungsrate</div>
+      <p><b>Zeitraum</b> + Größe + „durchschnittlich“ + Zahl + Einheit pro + Richtung.</p>
+      <p><i>„Zwischen 5 Uhr und 19 Uhr steigt die Temperatur durchschnittlich um 1,9 °C pro Stunde.“</i></p>
+    </div>
+    <div class="box klausur"><div class="label">Deuten: lokale Änderungsrate</div>
+      <p><b>Zeitpunkt</b> + Größe + „in diesem Moment“ + Zahl + Einheit pro + Richtung.</p>
+      <p><i>„Um 12 Uhr nimmt die Temperatur in diesem Moment mit 2,88 °C pro Stunde zu.“</i></p>
+    </div>
+  </div>
+
+  <h3>Durchgerechnetes Beispiel: Sonnenblume</h3>
+  <div class="card">
+    <p>Die Höhe einer Sonnenblume wird für 0 ≤ t ≤ 12 durch <span class="m">h(t) = −0,25t³ + 4,5t²</span> beschrieben (t in Wochen, h(t) in cm). Löse jede Teilaufgabe zuerst selbst und klappe dann die Lösung auf.</p>
+    <svg class="plot" id="sonnePlot" viewBox="0 0 640 360"></svg>
+    <div class="legend"><span style="--c:var(--f)">h(t) in cm</span><span style="--c:var(--fp)">h′(t) in cm pro Woche (10-fach überhöht)</span></div>
+    <ol class="sub alpha">
+      <li>Berechne die Höhe nach 4 Wochen.
+        <details class="sol"><summary>Lösung</summary><div class="inner">h(4) = −0,25 · 64 + 4,5 · 16 = −16 + 72 = 56. Nach 4 Wochen ist die Sonnenblume <b>56 cm</b> hoch.</div></details></li>
+      <li>Berechne die mittlere Änderungsrate im Intervall [2; 8] und deute sie.
+        <details class="sol"><summary>Lösung</summary><div class="inner">h(2) = 16, h(8) = 160. &nbsp; (160 − 16) / (8 − 2) = 144 / 6 = 24.<br>Zwischen der 2. und der 8. Woche wächst die Sonnenblume <b>durchschnittlich um 24 cm pro Woche</b>.</div></details></li>
+      <li>Gib h′(t) an, berechne h′(10) und deute den Wert.
+        <details class="sol"><summary>Lösung</summary><div class="inner">h′(t) = −0,75t² + 9t. &nbsp; h′(10) = −75 + 90 = 15.<br>Nach 10 Wochen wächst die Sonnenblume <b>in diesem Moment mit 15 cm pro Woche</b>.</div></details></li>
+      <li>Bestimme den Zeitpunkt, zu dem die Sonnenblume 1 m hoch ist.
+        <details class="sol"><summary>Lösung</summary><div class="inner">Ansatz: h(t) = 100. &nbsp; CAS: t ≈ −4,24, t ≈ 5,70 oder t ≈ 16,54. Nur <b>t ≈ 5,70</b> liegt in [0; 12].<br>Nach etwa 5,7 Wochen ist die Sonnenblume 1 m hoch.</div></details></li>
+      <li>Bestimme die Zeitpunkte, zu denen die Sonnenblume mit 20 cm pro Woche wächst.
+        <details class="sol"><summary>Lösung</summary><div class="inner">Ansatz: h′(t) = 20, also −0,75t² + 9t = 20. &nbsp; CAS: t ≈ 2,94 oder t ≈ 9,06. Beide liegen im Definitionsbereich.<br>Nach etwa 2,9 und nach etwa 9,1 Wochen wächst sie mit 20 cm pro Woche.</div></details></li>
+      <li>Wann wächst die Sonnenblume am schnellsten? Wie schnell ist das?
+        <details class="sol"><summary>Lösung</summary><div class="inner">Gesucht ist der Hochpunkt von h′. Der Graph von h′ ist eine nach unten geöffnete Parabel mit den Nullstellen 0 und 12, ihr Scheitel liegt also in der Mitte bei t = 6. h′(6) = −27 + 54 = 27.<br>Nach 6 Wochen wächst die Sonnenblume am schnellsten, mit <b>27 cm pro Woche</b>. Bei t = 6 hat h einen Wendepunkt.</div></details></li>
+      <li>Wann ist die Sonnenblume am höchsten?
+        <details class="sol"><summary>Lösung</summary><div class="inner">h′(t) = −0,75t · (t − 12) ≥ 0 für 0 ≤ t ≤ 12, also wächst h im ganzen Bereich. Das Maximum liegt deshalb am <b>Rand</b>: h(12) = −432 + 648 = 216. Nach 12 Wochen ist sie mit <b>216 cm</b> am höchsten.<br><i>Lehre: Bei „größter Wert“ immer auch die Randwerte prüfen!</i></div></details></li>
+    </ol>
+  </div>
+
+  <div class="box tipp"><div class="label">Checkliste für jede Sachaufgabe</div>
+    <ul>
+      <li>Den <b>Ansatz</b> als Gleichung oder in Worten aufschreiben, auch wenn du mit dem CAS rechnest. Sonst gibt es nicht die volle Punktzahl.</li>
+      <li><b>Einheit</b> und <b>Antwortsatz</b> nicht vergessen.</li>
+      <li>Lösungen mit dem <b>Definitionsbereich</b> abgleichen (z. B. 0 ≤ t ≤ 12) und unpassende Lösungen ausdrücklich verwerfen.</li>
+      <li>Bei Uhrzeiten: 7,2 h = 7 h + 0,2 · 60 min = <b>7:12 Uhr</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================== 7 -->
+<section class="chapter" id="cas">
+  <div class="chapter-head"><div class="num">7</div><h2>CAS (TI-Nspire)</h2></div>
+  <p class="lead">Die Wege aus deinem CAS-Infoblatt und die Befehle, die in Teil B Zeit sparen.</p>
+
+  <div class="grid2">
+    <div class="box cas"><div class="label">1 · Ableitungsfunktion f′ (Calculator)</div>
+      <p class="path"><span class="kbd">menu</span> → 4: Analysis → 1: Ableitung</p>
+      <p>Die <b>Variable</b> musst du selbst angeben, nach der abgeleitet wird. Das ist häufig x, muss aber nicht (z. B. t oder r)!</p>
+      <p>Beispiel: <code>d/dx(x²)</code> → <code>2·x</code></p>
+    </div>
+    <div class="box cas"><div class="label">2 · Ableitung an einer Stelle</div>
+      <p class="path"><span class="kbd">menu</span> → 4: Analysis → 2: Ableitung an einem Punkt …</p>
+      <p style="font-size:14px;color:var(--muted);border-top:1px dashed #c5cdd8;padding-top:8px"><b>Vermerk:</b> Statt über das Menü geht es eventuell auch per Direkteingabe mit dem „mit“-Strich, z. B. <code>d/dt(h(t))|t=10</code> → 15 (Sonnenblume, <a href="#anwendung">Kapitel 6</a>). Diese Eingabe steht <i>nicht</i> auf deinem Infoblatt, also vor der Klausur auf deinem Rechner testen.</p>
+    </div>
+    <div class="box cas"><div class="label">3 · Graph von f′ (Graphs)</div>
+      <p class="path">Buch-Taste (Vorlagen) → Reiter 2: ∫Σ → Analysis → 1. Ableitung</p>
+      <p>Zuerst die Funktion eingeben, dann durch ein Komma getrennt die Variable: <code>f1(x)=d(x²,x)</code> wird zu <span class="m">f1(x) = d/dx(x²)</span>.</p>
+    </div>
+    <div class="box cas"><div class="label">4 · Weitere Menüpunkte (menu → 4: Analysis)</div>
+      <p>4: Limes · 7: Funktionsminimum · 8: Funktionsmaximum · 9: Tangententerm · A: Normalenterm</p>
+      <p>Gleichungen lösen: <span class="kbd">menu</span> → 3: Algebra → 1: Lösen</p>
+      <p>Funktion speichern: <span class="kbd">menu</span> → 1: Aktionen → 1: Definieren</p>
+    </div>
+  </div>
+
+  <h3>Typischer Ablauf in einer Sachaufgabe (Sonnenblume)</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Was du willst</th><th>Eingabe im Calculator</th><th>Ergebnis</th></tr>
+    <tr><td>Funktion speichern</td><td><code>Define h(t)=-0.25·t^3+4.5·t^2</code></td><td>Fertig</td></tr>
+    <tr><td>Funktionswert</td><td><code>h(4)</code></td><td>56</td></tr>
+    <tr><td>mittlere Änderungsrate</td><td><code>(h(8)-h(2))/(8-2)</code></td><td>24</td></tr>
+    <tr><td>Ableitungsfunktion</td><td><code>d/dt(h(t))</code></td><td>−0.75·t² + 9·t</td></tr>
+    <tr><td>Gleichung lösen</td><td><code>solve(h(t)=100,t)|0≤t≤12</code></td><td>t = 5.7035…</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="box warn"><div class="label">Achtung</div>
+      <ul>
+        <li>Im CAS schreibst du <b>Dezimalpunkt</b> statt Komma: 0.25, nicht 0,25.</li>
+        <li>Kommt ein Bruch statt einer Dezimalzahl heraus: <span class="kbd">ctrl</span> + <span class="kbd">enter</span> liefert einen Näherungswert.</li>
+        <li>Für Winkel muss der Winkelmodus auf <b>Grad</b> stehen (Dokumenteinstellungen).</li>
+      </ul>
+    </div>
+    <div class="box klausur"><div class="label">So schreibst du es auf</div>
+      <p><i>„Ansatz: h(t) = 100. Mit dem CAS: t ≈ 5,70 (die anderen Lösungen liegen nicht in [0; 12]). Nach etwa 5,7 Wochen ist die Sonnenblume 1 m hoch.“</i></p>
+      <p>Das CAS rechnet, aber <b>der Ansatz und der Antwortsatz bringen die Punkte</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 8 -->
+<section class="chapter" id="uebung">
+  <div class="chapter-head"><div class="num">8</div><h2>Übungsaufgaben mit Lösungen</h2></div>
+  <p class="lead">Löse jede Aufgabe auf Papier, bevor du die Lösung aufklappst. <span class="tag-a">Teil A</span> heißt: ohne Taschenrechner.</p>
+
+  <h3>Teil A: ohne Hilfsmittel</h3>
+
+  <div class="ex"><div class="ex-head"><h4>A1 · Ableitungen</h4><span class="tag-a">Teil A</span></div>
+    <p>Bestimme jeweils die Ableitungsfunktion.</p>
+    <p class="m">f(x) = 5x⁴ − 3x³ + x − 9 &nbsp;&nbsp; g(x) = (x + 4)² &nbsp;&nbsp; h(t) = <span class="frac"><span>2</span><span>3</span></span>t³ − 4t² + 7 &nbsp;&nbsp; k(r) = 2π r² + π r</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner calc">
+      <div class="row">f′(x) = 20x³ − 9x² + 1</div>
+      <div class="row">g(x) = x² + 8x + 16 ⇒ g′(x) = 2x + 8<span class="note">erst ausmultiplizieren</span></div>
+      <div class="row">h′(t) = 2t² − 8t<span class="note">3 · ⅔ = 2; Konstante fällt weg</span></div>
+      <div class="row">k′(r) = 4π r + π</div>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A2 · Mittlere Änderungsrate und Sekante</h4><span class="tag-a">Teil A</span></div>
+    <p>Gegeben ist f(x) = x² − 4x + 1. (a) Berechne die mittlere Änderungsrate im Intervall [1; 4]. (b) Bestimme die Gleichung der Sekante durch P(1 | f(1)) und Q(4 | f(4)).</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner calc">
+      <div class="row">(a) f(1) = 1 − 4 + 1 = −2, &nbsp; f(4) = 16 − 16 + 1 = 1, &nbsp; m = (1 − (−2)) / (4 − 1) = 3 / 3 = <b>1</b></div>
+      <div class="row">(b) y = 1 · (x − 1) + (−2) = <b>x − 3</b><span class="note">Probe Q: 4 − 3 = 1 ✓</span></div>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A3 · Raketenstart: Tabelle auswerten</h4><span class="tag-a">Teil A</span></div>
+    <p>Nutze die Tabelle aus <a href="#mittlere">Kapitel 1</a>. (a) Berechne die Durchschnittsgeschwindigkeit im Intervall [7:00; 8:00] und deute das Ergebnis. (b) Rechne 9,9 km/min in km/h um.</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner">
+      (a) m = (122,1 − 134,5) / (8 − 7) = −12,4 km/min. Zwischen der 7. und der 8. Minute <b>sinkt</b> die Rakete durchschnittlich um 12,4 km pro Minute.<br>
+      (b) 9,9 · 60 = 594 km/h.
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A4 · h-Methode</h4><span class="tag-a">Teil A</span></div>
+    <p>Bestimme f′(1) für f(x) = x² + 3x mit der h-Methode.</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner calc">
+      <div class="row">f(1) = 1 + 3 = 4</div>
+      <div class="row">f(1 + h) = (1 + h)² + 3(1 + h) = 1 + 2h + h² + 3 + 3h = 4 + 5h + h²</div>
+      <div class="row"><span class="frac"><span>f(1 + h) − f(1)</span><span>h</span></span> = <span class="frac"><span>5h + h²</span><span>h</span></span> = <span class="frac"><span>h(5 + h)</span><span>h</span></span> = 5 + h</div>
+      <div class="row">f′(1) = <span class="lim">lim<small>h → 0</small></span>(5 + h) = <b>5</b><span class="note">Probe: f′(x) = 2x + 3, f′(1) = 5 ✓</span></div>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A5 · Tangente</h4><span class="tag-a">Teil A</span></div>
+    <p>Gegeben ist f(x) = −x² + 4x. (a) Bestimme die Gleichung der Tangente an der Stelle 3. (b) Wo hat der Graph eine waagerechte Tangente?</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner calc">
+      <div class="row">(a) f(3) = −9 + 12 = 3, &nbsp; f′(x) = −2x + 4, &nbsp; f′(3) = −2</div>
+      <div class="row">y = −2 · (x − 3) + 3 = <b>−2x + 9</b><span class="note">Probe: −6 + 9 = 3 ✓</span></div>
+      <div class="row">(b) −2x + 4 = 0 ⇒ x = 2; f(2) = 4. Waagerechte Tangente im Hochpunkt <b>(2 | 4)</b>.</div>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A6 · Waagerechte Tangenten und Art der Punkte</h4><span class="tag-a">Teil A</span></div>
+    <p>Gegeben ist f(x) = x³ − 6x² + 9x + 2. Berechne die Stellen mit waagerechter Tangente und entscheide mit dem Vorzeichen von f′, ob dort ein Hoch- oder Tiefpunkt liegt.</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner calc">
+      <div class="row">f′(x) = 3x² − 12x + 9 = 0 &nbsp;| : 3 &nbsp;⇒&nbsp; x² − 4x + 3 = 0</div>
+      <div class="row">x = 2 ± √(4 − 3) = 2 ± 1 &nbsp;⇒&nbsp; x = 1 oder x = 3</div>
+      <div class="row">f′(0) = 9 &gt; 0, &nbsp; f′(2) = 12 − 24 + 9 = −3 &lt; 0, &nbsp; f′(4) = 48 − 48 + 9 = 9 &gt; 0</div>
+      <div class="row">x = 1: VZW + → − ⇒ <b>HP(1 | 6)</b>; &nbsp; x = 3: VZW − → + ⇒ <b>TP(3 | 2)</b></div>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A7 · Graph von f′ skizzieren</h4><span class="tag-a">Teil A</span></div>
+    <p>Skizziere den Graphen der Ableitungsfunktion f′. (Die Gitterlinien haben den Abstand 1.)</p>
+    <svg class="plot" id="ex7f" viewBox="0 0 640 340"></svg>
+    <details class="sol" id="ex7sol"><summary>Lösung</summary><div class="inner">
+      <p>Waagerechte Tangenten bei x = −1 (TP) und x = 3 (HP) → <b>Nullstellen von f′</b> bei −1 und 3. Zwischen −1 und 3 steigt f, also f′ &gt; 0; außerhalb fällt f, also f′ &lt; 0. Am steilsten ist f bei x = 1 (Wendepunkt) mit einer Steigung von etwa 2 → <b>Hochpunkt von f′</b> bei (1 | 2). f hat den Grad 3, also ist f′ eine nach unten geöffnete Parabel.</p>
+      <svg class="plot" id="ex7s" viewBox="0 0 640 340"></svg>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A8 · Vom Graphen von f′ auf f schließen</h4><span class="tag-a">Teil A</span></div>
+    <p>Die Abbildung zeigt den Graphen der <b>Ableitungsfunktion</b> f′ mit f′(x) = x² − 4. (a) Gib an, wo f steigt. (b) Bestimme Art und Lage der Extremstellen von f. (c) Wo hat f einen Wendepunkt? (d) Skizziere einen möglichen Graphen von f.</p>
+    <svg class="plot" id="ex8fp" viewBox="0 0 640 320"></svg>
+    <details class="sol"><summary>Lösung</summary><div class="inner">
+      <p>(a) f′(x) &gt; 0 für x &lt; −2 und x &gt; 2: dort <b>steigt</b> f. Zwischen −2 und 2 fällt f.<br>
+      (b) x = −2: f′ wechselt von + nach − ⇒ <b>Hochpunkt</b>; x = 2: f′ wechselt von − nach + ⇒ <b>Tiefpunkt</b>.<br>
+      (c) f′ hat bei x = 0 einen Tiefpunkt ⇒ f hat bei x = 0 einen <b>Wendepunkt</b>. Dort fällt f am stärksten (Steigung −4).<br>
+      (d) Ein möglicher Graph (jede Verschiebung nach oben oder unten ist auch richtig):</p>
+      <svg class="plot" id="ex8s" viewBox="0 0 640 320"></svg>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>A9 · Wahr oder falsch? Begründe.</h4><span class="tag-a">Teil A</span></div>
+    <ol class="sub">
+      <li>Hat f an der Stelle x₀ einen Hochpunkt, dann gilt f′(x₀) = 0.</li>
+      <li>Gilt f′(x₀) = 0, dann hat f an der Stelle x₀ einen Hoch- oder Tiefpunkt.</li>
+      <li>Ist f′(x) &lt; 0, dann ist auch f(x) &lt; 0.</li>
+      <li>Die Ableitung einer Funktion 3. Grades ist eine Parabel.</li>
+      <li>An einem Wendepunkt von f hat f′ einen Hoch- oder Tiefpunkt.</li>
+    </ol>
+    <details class="sol"><summary>Lösung</summary><div class="inner">
+      <ol class="sub">
+        <li><b>Wahr.</b> Im Hochpunkt ist die Tangente waagerecht, ihre Steigung ist also 0.</li>
+        <li><b>Falsch.</b> Gegenbeispiel: f(x) = x³ hat f′(0) = 0, aber bei 0 einen <b>Sattelpunkt</b> (f′ wechselt dort das Vorzeichen nicht).</li>
+        <li><b>Falsch.</b> f′ &lt; 0 heißt nur, dass f fällt. Ein fallender Graph kann oberhalb der x-Achse liegen, z. B. f(x) = −x + 5 bei x = 0: f′(0) = −1 &lt; 0, aber f(0) = 5 &gt; 0.</li>
+        <li><b>Wahr.</b> Der Grad sinkt beim Ableiten um 1: aus x³ wird 3x², also Grad 2.</li>
+        <li><b>Wahr.</b> Am Wendepunkt ist f am steilsten oder am flachsten, also ist f′ dort maximal oder minimal.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <h3>Teil B: mit CAS</h3>
+
+  <div class="ex"><div class="ex-head"><h4>B1 · Heißluftballon (Sachaufgabe)</h4><span class="tag-b">Teil B</span></div>
+    <p>Die Höhe eines Heißluftballons über dem Startplatz wird für 0 ≤ t ≤ 10 durch <span class="m">h(t) = −t³ + 12t²</span> beschrieben (t in Minuten, h(t) in Metern).</p>
+    <svg class="plot" id="ballonPlot" viewBox="0 0 640 320"></svg>
+    <ol class="sub alpha">
+      <li>Berechne die Höhe nach 5 Minuten.</li>
+      <li>Berechne die mittlere Änderungsrate von h im Intervall [2; 6] und deute sie.</li>
+      <li>Gib h′(t) an. Berechne h′(9) und deute den Wert.</li>
+      <li>Bestimme den Zeitpunkt, zu dem der Ballon eine Höhe von 100 m erreicht.</li>
+      <li>Bestimme die größte Höhe des Ballons.</li>
+      <li>Bestimme, wann der Ballon am schnellsten steigt und mit welcher Geschwindigkeit.</li>
+      <li>Ab t = 10 sinkt der Ballon gleichmäßig mit der Geschwindigkeit, die er zum Zeitpunkt t = 10 hat. Berechne, wann er landet.</li>
+    </ol>
+    <details class="sol"><summary>Lösung</summary><div class="inner">
+      <ol class="sub alpha">
+        <li>h(5) = −125 + 300 = 175. Nach 5 Minuten ist der Ballon <b>175 m</b> hoch.</li>
+        <li>h(2) = 40, h(6) = 216. &nbsp; (216 − 40) / (6 − 2) = 176 / 4 = 44. Zwischen der 2. und der 6. Minute steigt der Ballon durchschnittlich um <b>44 m pro Minute</b>.</li>
+        <li>h′(t) = −3t² + 24t. &nbsp; h′(9) = −243 + 216 = −27. Nach 9 Minuten <b>sinkt</b> der Ballon in diesem Moment mit <b>27 m pro Minute</b>.</li>
+        <li>Ansatz: h(t) = 100. CAS: t ≈ −2,62, t ≈ 3,41 oder t ≈ 11,20. Nur <b>t ≈ 3,41</b> liegt in [0; 10]. Nach etwa 3,4 Minuten ist der Ballon 100 m hoch.</li>
+        <li>Ansatz: h′(t) = 0 ⇒ −3t(t − 8) = 0 ⇒ t = 0 oder t = 8. Bei t = 8 wechselt h′ von + nach − (z. B. h′(7) = 21 &gt; 0, h′(9) = −27 &lt; 0) ⇒ Hochpunkt. h(8) = −512 + 768 = 256. Randwerte: h(0) = 0, h(10) = 200. Die größte Höhe ist <b>256 m nach 8 Minuten</b>.</li>
+        <li>Gesucht ist der Hochpunkt von h′. h′ ist eine nach unten geöffnete Parabel mit den Nullstellen 0 und 8, der Scheitel liegt also bei t = 4. h′(4) = −48 + 96 = 48. Nach 4 Minuten steigt der Ballon am schnellsten, mit <b>48 m pro Minute</b>.</li>
+        <li>h(10) = 200, h′(10) = −300 + 240 = −60. Lineare Fortsetzung (Tangente): y = −60 · (t − 10) + 200. &nbsp; Landung: −60(t − 10) + 200 = 0 ⇒ t − 10 = 3,33 ⇒ <b>t ≈ 13,3</b>. Der Ballon landet etwa 13 Minuten und 20 Sekunden nach dem Start.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>B2 · Funktionsuntersuchung</h4><span class="tag-b">Teil B</span></div>
+    <p>Gegeben ist f(x) = 0,25x⁴ − 2x² + 1.</p>
+    <ol class="sub alpha">
+      <li>Berechne die mittlere Änderungsrate von f im Intervall [0; 3].</li>
+      <li>Bestimme die Gleichung der Tangente t an den Graphen von f im Punkt P(1 | f(1)).</li>
+      <li>Bestimme alle Stellen mit waagerechter Tangente und die Art der Punkte.</li>
+      <li>Bestimme alle Stellen, an denen die Tangente parallel zu t verläuft.</li>
+      <li><i>Zusatz:</i> Bestimme die Normale in P und den Steigungswinkel an der Stelle 3.</li>
+    </ol>
+    <details class="sol"><summary>Lösung</summary><div class="inner">
+      <ol class="sub alpha">
+        <li>f(0) = 1, f(3) = 20,25 − 18 + 1 = 3,25. &nbsp; m = (3,25 − 1) / 3 = <b>0,75</b>.</li>
+        <li>f(1) = −0,75; f′(x) = x³ − 4x; f′(1) = −3. &nbsp; t: y = −3 · (x − 1) − 0,75 = <b>−3x + 2,25</b>.</li>
+        <li>x³ − 4x = 0 ⇒ x · (x² − 4) = 0 ⇒ x = 0, x = −2, x = 2 (Ausklammern!). &nbsp; f′(−3) = −15 &lt; 0, f′(−1) = 3 &gt; 0, f′(1) = −3 &lt; 0, f′(3) = 15 &gt; 0 &nbsp;⇒ <b>TP(−2 | −3)</b>, <b>HP(0 | 1)</b>, <b>TP(2 | −3)</b>.</li>
+        <li>Ansatz: f′(x) = −3, also x³ − 4x = −3. CAS: x = 1 (die Stelle P selbst), <b>x ≈ 1,30</b> und <b>x ≈ −2,30</b>.</li>
+        <li>m<sub>n</sub> = −1 / (−3) = <span class="frac"><span>1</span><span>3</span></span>; &nbsp; n: y = <span class="frac"><span>1</span><span>3</span></span>(x − 1) − 0,75 = <span class="frac"><span>1</span><span>3</span></span>x − <span class="frac"><span>13</span><span>12</span></span> ≈ 0,33x − 1,08. &nbsp; f′(3) = 15 ⇒ α = tan⁻¹(15) ≈ <b>86,19°</b>.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>B3 · h-Methode mit x³</h4><span class="tag-b">Teil B</span></div>
+    <p>Bestimme f′(2) für f(x) = x³ − x als Grenzwert des Differenzenquotienten.</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner calc">
+      <div class="row">f(2) = 8 − 2 = 6</div>
+      <div class="row">f(2 + h) = (2 + h)³ − (2 + h) = 8 + 12h + 6h² + h³ − 2 − h = 6 + 11h + 6h² + h³</div>
+      <div class="row"><span class="frac"><span>f(2 + h) − f(2)</span><span>h</span></span> = <span class="frac"><span>11h + 6h² + h³</span><span>h</span></span> = 11 + 6h + h²</div>
+      <div class="row">f′(2) = <span class="lim">lim<small>h → 0</small></span>(11 + 6h + h²) = <b>11</b><span class="note">Probe: 3x² − 1 bei 2 ergibt 11 ✓</span></div>
+    </div></details>
+  </div>
+
+  <div class="ex"><div class="ex-head"><h4>B4 · Differenzierbarkeit</h4><span class="tag-x">Zusatz</span></div>
+    <p>Begründe, ob die Funktion k mit k(x) = |x + 1| an der Stelle −1 differenzierbar ist.</p>
+    <details class="sol"><summary>Lösung</summary><div class="inner">
+      <b>Nicht differenzierbar.</b> Der Graph hat bei x = −1 einen Knick. Für x &lt; −1 ist k(x) = −x − 1 mit der Steigung −1, für x &gt; −1 ist k(x) = x + 1 mit der Steigung +1. Von links nähert sich der Differenzenquotient also −1, von rechts +1. Es gibt keinen gemeinsamen Grenzwert.
+    </div></details>
+  </div>
+
+  <div class="box tipp"><div class="label">Mehr Übung aus deinen Unterlagen</div>
+    <ul>
+      <li><b>Übungsklausuren 1–3</b> mit Musterlösungen und Bewertungsbögen: die beste Generalprobe.</li>
+      <li><b>Kapiteltest ohne Hilfsmittel:</b> Aufgaben 1–8, besonders 5 (Zuordnen) und 6 (f′ skizzieren).</li>
+      <li><b>Kapiteltest mit Hilfsmitteln:</b> alle Aufgaben. 13, 14, 16 und 17 sind Knobelaufgaben für Fortgeschrittene.</li>
+      <li><b>Arbeitsblätter:</b> Oldtimer (b–e), Raketenstart (b, d, e), Skifahrt, Grafisch Differenzieren.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================== 9 -->
+<section class="chapter" id="check">
+  <div class="chapter-head"><div class="num">9</div><h2>Selbstcheck, Operatoren &amp; Klausurtag</h2></div>
+  <p class="lead">Schätze dich ehrlich ein. Deine Auswahl bleibt in diesem Browser gespeichert. Alles, was nicht grün ist, wiederholst du über den Link.</p>
+
+  <ul class="check" id="selfcheck"></ul>
+  <div class="controls no-print"><button type="button" id="checkReset">Selbstcheck zurücksetzen</button></div>
+
+  <h3>Operatoren: Was verlangt die Aufgabe?</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Operator</th><th>Das musst du tun</th></tr>
+    <tr><td><b>Gib an, Nenne</b></td><td>Das Ergebnis angeben. Ein Rechenweg oder eine Begründung ist nicht verlangt.</td></tr>
+    <tr><td><b>Berechne</b></td><td>Den Rechenweg aufschreiben und das Ergebnis (mit Einheit) angeben.</td></tr>
+    <tr><td><b>Bestimme, Ermittle</b></td><td>Das Ergebnis rechnerisch oder grafisch finden. Der Weg muss nachvollziehbar sein.</td></tr>
+    <tr><td><b>Skizziere, Zeichne</b></td><td>Den Verlauf und markante Punkte (Nullstellen, Extrempunkte, Randwerte) einzeichnen.</td></tr>
+    <tr><td><b>Beschreibe</b></td><td>Einen Sachverhalt oder Verlauf in Worten darstellen.</td></tr>
+    <tr><td><b>Interpretiere, Deute</b></td><td>Einen Wert im Sachzusammenhang erklären: Zeitpunkt oder Zeitraum, Größe, Zahl, Einheit mit „pro“, Richtung.</td></tr>
+    <tr><td><b>Erläutere</b></td><td>Mit Argumenten und Beispielen verständlich machen.</td></tr>
+    <tr><td><b>Begründe</b></td><td>Eine Entscheidung treffen, „weil“ schreiben und einen Beleg liefern (Rechnung, Regel oder Gegenbeispiel).</td></tr>
+    <tr><td><b>Zeige</b></td><td>Eine vorgegebene Aussage lückenlos nachweisen und mit einem Schlusssatz abschließen.</td></tr>
+    <tr><td><b>Untersuche</b></td><td>Auf Eigenschaften prüfen (z. B. den Vorzeichenwechsel von f′) und das Ergebnis formulieren.</td></tr>
+    <tr><td><b>Prüfe, Entscheide</b></td><td>Eine Aussage überprüfen und „wahr“ oder „falsch“ nennen, bzw. sich begründet festlegen.</td></tr>
+  </table></div>
+
+  <div class="box klausur"><div class="label">Checkliste für den Klausurtag</div>
+    <ul>
+      <li><b>Teil A</b> (ohne Hilfsmittel): Ableitungen, Tangenten und Gleichungen von Hand; Skizzen mit markanten Punkten.</li>
+      <li><b>Teil B</b> (mit CAS): <b>den Ansatz immer aufschreiben</b>, auch wenn das CAS rechnet.</li>
+      <li>Bei Sachaufgaben: Einheit und Antwortsatz; Deutungen mit Zeitpunkt/Zeitraum, Größe, Zahl, Einheit und Richtung.</li>
+      <li>Lösungen auf den Definitionsbereich prüfen. Bei „größter Wert“ auch die Ränder prüfen.</li>
+      <li>Winkel nur im Gradmaß (DEG).</li>
+      <li>Am Ende jede Teilaufgabe noch einmal mit dem Aufgabentext abgleichen: Ist alles beantwortet, was gefragt war?</li>
+      <li>Mitbringen: CAS (geladen!), Geodreieck, Bleistift, Radiergummi, Formelsammlung.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Lernbroschüre für die 2. Mathe-Klausur in der EF, erstellt aus deinen Unterlagen (Themenliste, Merkblatt, Arbeitsblätter, Kapiteltest, Übungsklausuren, CAS-Infoblatt). Substitution und Vielfachheit der Nullstellen sind bewusst ausgelassen. Alles funktioniert offline. Drucken oder als PDF speichern mit <span class="kbd">⌘</span> + <span class="kbd">P</span>. Viel Erfolg!
+  </footer>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+'use strict';
+window.addEventListener('error', function(e){ document.body.setAttribute('data-err', (document.body.getAttribute('data-err')||'') + ' | ' + e.message + ' @' + e.lineno); });
+
+var NS = 'http://www.w3.org/2000/svg';
+var $ = function(s){ return document.querySelector(s); };
+var C = { f:'#1f6fb2', fp:'#d9480f', sec:'#2b8a3e', tan:'#7048e8', tri:'#f59f00', triT:'#b07400', grid:'#eceae4', axis:'#3b4252', muted:'#8a919c' };
+var FONT = '-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif';
+
+function num(x, d){
+  if (d === undefined) d = 2;
+  if (!isFinite(x)) return '–';
+  var p = Math.pow(10, d), v = Math.round(x * p) / p;
+  if (Math.abs(v) < 0.5 / p) v = 0;
+  var s = String(v);
+  if (s.indexOf('e') >= 0) s = v.toFixed(d);
+  return s.replace('-', '−').replace('.', ',');
+}
+function paren(v, d){ return v < 0 ? '(' + num(v, d) + ')' : num(v, d); }
+function pill(l, v){ return '<span class="pill"><b>' + l + '</b>' + v + '</span>'; }
+function ev(c, x){ var r = 0; for (var i = c.length - 1; i >= 0; i--) r = r * x + c[i]; return r; }
+function der(c){ return c.slice(1).map(function(k, i){ return k * (i + 1); }); }
+function rnd(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ------------------------------------------------ Plot */
+function Plot(svg, o){
+  this.svg = svg;
+  var vb = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+  this.W = vb[2]; this.H = vb[3];
+  this.o = Object.assign({xmin:-5,xmax:5,ymin:-5,ymax:5,xstep:1,ystep:1,xlab:1,ylab:1,xname:'x',yname:'y',pad:[16,18,16,16]}, o || {});
+  this.uid = 'cl' + Math.random().toString(36).slice(2, 9);
+  this.build();
+}
+Plot.prototype.X = function(x){ var o = this.o, p = o.pad; return p[3] + (x - o.xmin) / (o.xmax - o.xmin) * (this.W - p[1] - p[3]); };
+Plot.prototype.Y = function(y){ var o = this.o, p = o.pad; return p[0] + (o.ymax - y) / (o.ymax - o.ymin) * (this.H - p[0] - p[2]); };
+Plot.prototype.mk = function(tag, a, parent){ var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+Plot.prototype.build = function(){
+  var o = this.o, s = this.svg, self = this, i;
+  s.innerHTML = '';
+  var defs = this.mk('defs', {}, s), cp = this.mk('clipPath', {id:this.uid}, defs);
+  var x0 = this.X(o.xmin), x1 = this.X(o.xmax), y0 = this.Y(o.ymax), y1 = this.Y(o.ymin);
+  this.mk('rect', {x:x0, y:y0, width:x1 - x0, height:y1 - y0}, cp);
+  var grid = this.mk('g', {stroke:C.grid, 'stroke-width':1}, s);
+  for (i = Math.ceil(o.xmin / o.xstep - 1e-9); i * o.xstep <= o.xmax + 1e-9; i++){ var X = this.X(i * o.xstep); this.mk('line', {x1:X, x2:X, y1:y0, y2:y1}, grid); }
+  for (i = Math.ceil(o.ymin / o.ystep - 1e-9); i * o.ystep <= o.ymax + 1e-9; i++){ var Y = this.Y(i * o.ystep); this.mk('line', {x1:x0, x2:x1, y1:Y, y2:Y}, grid); }
+  var ax = (o.xmin <= 0 && o.xmax >= 0) ? this.X(0) : x0;
+  var ay = (o.ymin <= 0 && o.ymax >= 0) ? this.Y(0) : y1;
+  var axes = this.mk('g', {stroke:C.axis, 'stroke-width':1.4}, s);
+  this.mk('line', {x1:x0, x2:x1 - 2, y1:ay, y2:ay}, axes);
+  this.mk('line', {x1:ax, x2:ax, y1:y0 + 2, y2:y1}, axes);
+  this.mk('path', {d:'M' + x1 + ' ' + ay + ' l-9 -4.5 v9 z', fill:C.axis}, s);
+  this.mk('path', {d:'M' + ax + ' ' + y0 + ' l-4.5 9 h9 z', fill:C.axis}, s);
+  var lab = this.mk('g', {'font-size':12, fill:'#6b7280', 'font-family':FONT}, s);
+  var ticks = this.mk('g', {stroke:C.axis, 'stroke-width':1.2}, s);
+  for (i = Math.ceil(o.xmin / o.xstep - 1e-9); i * o.xstep <= o.xmax + 1e-9; i++){
+    if (i === 0 || i % o.xlab !== 0) continue;
+    var xx = this.X(i * o.xstep); if (xx > x1 - 14) continue;
+    this.mk('line', {x1:xx, x2:xx, y1:ay - 4, y2:ay + 4}, ticks);
+    var t = this.mk('text', {x:xx, y:ay + 17, 'text-anchor':'middle'}, lab); t.textContent = num(i * o.xstep, 3);
+  }
+  for (i = Math.ceil(o.ymin / o.ystep - 1e-9); i * o.ystep <= o.ymax + 1e-9; i++){
+    if (i === 0 || i % o.ylab !== 0) continue;
+    var yy = this.Y(i * o.ystep); if (yy < y0 + 12) continue;
+    this.mk('line', {x1:ax - 4, x2:ax + 4, y1:yy, y2:yy}, ticks);
+    var t2 = this.mk('text', {x:ax - 8, y:yy + 4, 'text-anchor':'end'}, lab); t2.textContent = num(i * o.ystep, 3);
+  }
+  var nm = this.mk('g', {'font-size':14, fill:C.axis, 'font-family':FONT, 'font-style':'italic', 'font-weight':600}, s);
+  var tx = this.mk('text', {x:x1 - 4, y:ay - 9, 'text-anchor':'end'}, nm); tx.textContent = o.xname;
+  var ty = this.mk('text', {x:ax + 9, y:y0 + 13}, nm); ty.textContent = o.yname;
+  this.gClip = this.mk('g', {'clip-path':'url(#' + this.uid + ')'}, s);
+  this.gOver = this.mk('g', {}, s);
+  this.dClip = this.mk('g', {'clip-path':'url(#' + this.uid + ')'}, s);
+  this.dOver = this.mk('g', {}, s);
+};
+Plot.prototype.clear = function(){ this.dClip.innerHTML = ''; this.dOver.innerHTML = ''; };
+Plot.prototype.path = function(f, opt){
+  opt = opt || {};
+  var o = this.o, a = opt.from !== undefined ? opt.from : o.xmin, b = opt.to !== undefined ? opt.to : o.xmax, n = opt.n || 500;
+  var span = o.ymax - o.ymin, lo = o.ymin - 3 * span, hi = o.ymax + 3 * span, d = '';
+  for (var i = 0; i <= n; i++){
+    var x = a + (b - a) * i / n, y = f(x);
+    if (!isFinite(y)) continue;
+    y = Math.max(lo, Math.min(hi, y));
+    d += (d ? 'L' : 'M') + this.X(x).toFixed(1) + ' ' + this.Y(y).toFixed(1);
+  }
+  return this.mk('path', {d:d, fill:'none', stroke:opt.color || C.f, 'stroke-width':opt.width || 2.6, 'stroke-dasharray':opt.dash || 'none', 'stroke-linejoin':'round', 'stroke-linecap':'round'}, opt.dyn ? this.dClip : this.gClip);
+};
+Plot.prototype.seg = function(xa, ya, xb, yb, opt){
+  opt = opt || {};
+  return this.mk('line', {x1:this.X(xa), y1:this.Y(ya), x2:this.X(xb), y2:this.Y(yb), stroke:opt.color || C.axis, 'stroke-width':opt.width || 2, 'stroke-dasharray':opt.dash || 'none', 'stroke-linecap':'round'}, opt.dyn ? this.dClip : this.gClip);
+};
+Plot.prototype.lineMB = function(m, x0, y0, opt){ var o = this.o; return this.seg(o.xmin, y0 + m * (o.xmin - x0), o.xmax, y0 + m * (o.xmax - x0), opt); };
+Plot.prototype.text = function(x, y, str, opt){
+  opt = opt || {};
+  var t = this.mk('text', {x:this.X(x) + (opt.dx || 0), y:this.Y(y) + (opt.dy || 0), fill:opt.color || C.axis, 'font-size':opt.size || 13, 'font-weight':opt.weight || 600, 'text-anchor':opt.anchor || 'start', 'font-family':FONT, 'paint-order':'stroke', stroke:'#fff', 'stroke-width':4, 'stroke-linejoin':'round'}, opt.dyn ? this.dOver : this.gOver);
+  t.textContent = str; return t;
+};
+Plot.prototype.dot = function(x, y, opt){
+  opt = opt || {};
+  var o = this.o;
+  if (x < o.xmin || x > o.xmax || y < o.ymin || y > o.ymax) return;
+  this.mk('circle', {cx:this.X(x), cy:this.Y(y), r:opt.r || 5, fill:opt.color || C.f, stroke:'#fff', 'stroke-width':opt.ring === false ? 0 : 1.6}, opt.dyn ? this.dOver : this.gOver);
+  if (opt.label) this.text(x, y, opt.label, {dyn:opt.dyn, color:opt.tcolor || opt.color, dx:opt.dx !== undefined ? opt.dx : 9, dy:opt.dy !== undefined ? opt.dy : -9, anchor:opt.anchor, size:opt.size});
+};
+
+/* ------------------------------------------------ 1 Sekante */
+(function(){
+  var svg = $('#sekPlot'); if (!svg) return;
+  var c = [1, 4, -3, 0.5], f = function(x){ return ev(c, x); };
+  var P = new Plot(svg, {xmin:-1, xmax:6, ymin:-3, ymax:10, ylab:2});
+  P.path(f, {color:C.f, width:2.8});
+  P.text(5.15, f(5.15), 'f', {color:C.f, dx:10, dy:6, size:16});
+  var A = $('#sekA'), B = $('#sekB'), out = $('#sekOut');
+  function upd(){
+    var a = +A.value, b = +B.value, fa = f(a), fb = f(b), html;
+    $('#sekAv').textContent = num(a); $('#sekBv').textContent = num(b);
+    P.clear();
+    html = pill('P', '(' + num(a) + ' | ' + num(fa, 4) + ')') + pill('Q', '(' + num(b) + ' | ' + num(fb, 4) + ')');
+    if (a === b){
+      P.dot(a, fa, {dyn:true, color:C.sec, label:'P = Q'});
+      html += pill('m', 'nicht definiert: Nenner b − a = 0, keine Sekante');
+    } else {
+      var m = (fb - fa) / (b - a), cc = fa - m * a, l = Math.min(a, b), r = Math.max(a, b), fl = f(l), fr = f(r);
+      P.lineMB(m, a, fa, {dyn:true, color:C.sec, width:2.4});
+      P.seg(l, fl, r, fl, {dyn:true, color:C.tri, width:2.2, dash:'7 5'});
+      P.seg(r, fl, r, fr, {dyn:true, color:C.tri, width:2.2, dash:'7 5'});
+      P.text((l + r) / 2, fl, 'Δx = ' + num(r - l), {dyn:true, color:C.triT, anchor:'middle', dy: fr > fl ? 18 : -9});
+      P.text(r, (fl + fr) / 2, 'Δy = ' + num(fr - fl, 4), {dyn:true, color:C.triT, dx:8, dy:4});
+      P.dot(a, fa, {dyn:true, color:C.sec, label:'P', dx:-20}); P.dot(b, fb, {dyn:true, color:C.sec, label:'Q', dx:-20});
+      html += pill('m', '<span class="frac"><span>' + num(fb, 4) + ' − ' + paren(fa, 4) + '</span><span>' + num(b) + ' − ' + paren(a) + '</span></span> = ' + num(m, 4));
+      html += pill('Sekante', 'y = ' + num(m, 4) + 'x ' + (cc < 0 ? '− ' : '+ ') + num(Math.abs(cc), 4));
+      if (Math.abs(m) < 1e-9) html += pill('Achtung', 'm = 0, aber f ist nicht konstant!');
+    }
+    out.innerHTML = html;
+  }
+  A.addEventListener('input', upd); B.addEventListener('input', upd); upd();
+})();
+
+/* ------------------------------------------------ 2 Grenzwert */
+(function(){
+  var svg = $('#limPlot'); if (!svg) return;
+  var s = function(t){ return 2 * t * t; }, t0 = 0.5, s0 = 0.5;
+  var P = new Plot(svg, {xmin:-0.1, xmax:1.25, ymin:-0.3, ymax:3.2, xstep:0.1, ystep:0.25, xlab:5, ylab:4, xname:'t in s', yname:'s(t) in m'});
+  P.path(s, {color:C.f, width:2.8});
+  var T = $('#limT'), out = $('#limOut'), tan = $('#limTan'), bw = $('#limBtns');
+  bw.style.flexWrap = 'wrap';
+  [0, 0.25, 0.4, 0.49, 0.499, 0.501, 0.51, 0.6, 0.75, 1].forEach(function(v){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = num(v, 3); b.style.padding = '7px 9px';
+    b.addEventListener('click', function(){ T.value = v; upd(); }); bw.appendChild(b);
+  });
+  function upd(){
+    var t = +T.value, html = '';
+    $('#limTv').textContent = num(t, 4);
+    P.clear();
+    if (tan.checked) P.lineMB(2, t0, s0, {dyn:true, color:C.tan, width:2.2, dash:'8 5'});
+    if (Math.abs(t - t0) < 1e-9){
+      html = pill('Q = P', 'Differenzenquotient nicht definiert: Nenner t − 0,5 = 0');
+    } else {
+      var m = (s(t) - s0) / (t - t0);
+      P.lineMB(m, t0, s0, {dyn:true, color:C.sec, width:2.4});
+      P.dot(t, s(t), {dyn:true, color:C.sec, label:'Q'});
+      html = pill('Q', '(' + num(t, 4) + ' | ' + num(s(t), 6) + ')') + pill('Intervall', t < t0 ? '[' + num(t, 4) + '; 0,5]' : '[0,5; ' + num(t, 4) + ']') + pill('Sekantensteigung', num(m, 4) + ' m/s');
+    }
+    P.dot(t0, s0, {dyn:true, color:C.f, label:'P', dx:-20, dy:-8});
+    html += pill('Grenzwert', 's′(0,5) = 2 m/s');
+    out.innerHTML = html;
+  }
+  T.addEventListener('input', upd); tan.addEventListener('change', upd); upd();
+})();
+
+/* ------------------------------------------------ 3 Grafisch differenzieren */
+(function(){
+  var svg = $('#grafPlot'); if (!svg) return;
+  var r3 = 2 / Math.sqrt(3);
+  var FN = [
+    {name:'3. Grades: f(x) = ⅙x³ − 0,5x² − 1,5x + 1', c:[1, -1.5, -0.5, 1/6], w:[-3, 5.5, -5, 5], sp:[{x:-1,t:'HP'},{x:1,t:'WP'},{x:3,t:'TP'}]},
+    {name:'4. Grades: f(x) = 0,25x⁴ − 2x² + 1', c:[1, 0, -2, 0, 0.25], w:[-3.5, 3.5, -5, 5], sp:[{x:-2,t:'TP'},{x:-r3,t:'WP'},{x:0,t:'HP'},{x:r3,t:'WP'},{x:2,t:'TP'}]},
+    {name:'mit Sattelpunkt: f(x) = x⁴/12 − ⅓x³ + 1', c:[1, 0, 0, -1/3, 1/12], w:[-2.5, 4.5, -5, 5], sp:[{x:0,t:'SP'},{x:2,t:'WP'},{x:3,t:'TP'}]},
+    {name:'Parabel: f(x) = −0,5x² + 2x + 1', c:[1, 2, -0.5], w:[-2, 6, -5, 5], sp:[{x:2,t:'HP'}]}
+  ];
+  var TXT = {
+    HP:'Hier liegt ein <b>Hochpunkt</b>: f′ wechselt von + nach −.',
+    TP:'Hier liegt ein <b>Tiefpunkt</b>: f′ wechselt von − nach +.',
+    SP:'Hier liegt ein <b>Sattelpunkt</b>: f′ berührt die x-Achse, ohne das Vorzeichen zu wechseln.',
+    WP:'Hier liegt ein <b>Wendepunkt</b>: f ist hier am steilsten bzw. am flachsten → <b>Extrempunkt von f′</b>.'
+  };
+  var sel = $('#grafFn'), X = $('#grafX'), full = $('#grafFull'), tr = $('#grafTrace'), sp = $('#grafSpecial');
+  FN.forEach(function(F, i){ var o = document.createElement('option'); o.value = i; o.textContent = F.name; sel.appendChild(o); });
+  var P, cur, f, fp, trace;
+  function build(){
+    cur = FN[+sel.value]; var w = cur.w;
+    f = function(x){ return ev(cur.c, x); }; var dc = der(cur.c); fp = function(x){ return ev(dc, x); };
+    P = new Plot(svg, {xmin:w[0], xmax:w[1], ymin:w[2], ymax:w[3]});
+    P.path(f, {color:C.f, width:3});
+    X.min = w[0] + 0.1; X.max = w[1] - 0.1; X.value = w[0] + 0.4;
+    trace = {};
+    upd();
+  }
+  function upd(){
+    var x0 = +X.value, y0 = f(x0), m = fp(x0), st;
+    $('#grafXv').textContent = num(x0);
+    P.clear();
+    if (full.checked) P.path(fp, {dyn:true, color:C.fp, width:2.4});
+    if (tr.checked) trace[Math.round(x0 * 25)] = 1;
+    Object.keys(trace).forEach(function(k){ var x = k / 25; P.dot(x, fp(x), {dyn:true, color:C.fp, r:3, ring:false}); });
+    if (sp.checked) cur.sp.forEach(function(q){
+      var ys = f(q.x), yd = fp(q.x);
+      P.seg(q.x, ys, q.x, yd, {dyn:true, color:C.muted, width:1.3, dash:'3 4'});
+      P.dot(q.x, ys, {dyn:true, color:'#111827', r:4.5, label:q.t, size:12});
+      P.dot(q.x, yd, {dyn:true, color:C.fp, r:4.5});
+    });
+    P.lineMB(m, x0, y0, {dyn:true, color:C.tan, width:2.2});
+    P.seg(x0, y0, x0 + 1, y0, {dyn:true, color:C.tri, width:2.2});
+    P.seg(x0 + 1, y0, x0 + 1, y0 + m, {dyn:true, color:C.tri, width:2.2});
+    P.text(x0 + 0.5, y0, '1', {dyn:true, color:C.triT, anchor:'middle', dy: m > 0 ? 17 : -8});
+    P.text(x0 + 1, y0 + m / 2, num(m), {dyn:true, color:C.triT, dx:7, dy:4});
+    P.seg(x0, y0, x0, m, {dyn:true, color:C.muted, width:1.2, dash:'4 4'});
+    P.dot(x0, y0, {dyn:true, color:C.f, r:5.5});
+    P.dot(x0, m, {dyn:true, color:C.fp, r:6.5, label:'f′(x₀)', tcolor:C.fp});
+    $('#grafOut').innerHTML = pill('x₀', num(x0)) + pill('f(x₀)', num(y0)) + pill('Steigung f′(x₀)', num(m));
+    if (Math.abs(m) < 0.03) st = '<b>Waagerechte Tangente</b>: f′(x₀) = 0, hier hat f′ eine <b>Nullstelle</b>.';
+    else if (m > 0) st = 'f <b>steigt</b> bei x₀ → f′(x₀) &gt; 0: Der orange Punkt liegt <b>oberhalb</b> der x-Achse.';
+    else st = 'f <b>fällt</b> bei x₀ → f′(x₀) &lt; 0: Der orange Punkt liegt <b>unterhalb</b> der x-Achse.';
+    var near = cur.sp.filter(function(q){ return Math.abs(q.x - x0) < 0.08; })[0];
+    if (near) st += ' ' + TXT[near.t];
+    $('#grafStatus').innerHTML = st;
+  }
+  sel.addEventListener('change', build);
+  X.addEventListener('input', upd);
+  [full, tr, sp].forEach(function(e){ e.addEventListener('change', upd); });
+  $('#grafClear').addEventListener('click', function(){ trace = {}; upd(); });
+  build();
+})();
+
+/* ------------------------------------------------ 3b Zuordnen-Quiz */
+(function(){
+  var fsvg = $('#zuoF'); if (!fsvg) return;
+  var POOL = [
+    {c:[0, -1.5, 0, 0.5], d:['neg','shift','vshift'], e:'f hat bei x = −1 einen Hochpunkt und bei x = 1 einen Tiefpunkt, also hat f′ dort Nullstellen. Für x &lt; −1 steigt f, also ist f′ dort positiv; zwischen −1 und 1 fällt f, also ist f′ dort negativ.'},
+    {c:[1, 0, 1, -1/3], d:['neg','shift','vshift'], e:'f hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt, also hat f′ dort Nullstellen. Für x &lt; 0 fällt f, also ist f′ negativ; zwischen 0 und 2 steigt f, also ist f′ positiv.'},
+    {c:[1, 0, -2, 0, 0.25], d:['neg','shift','vshift'], e:'Waagerechte Tangenten bei x = −2 (TP), x = 0 (HP) und x = 2 (TP), also hat f′ drei Nullstellen. Für x &lt; −2 fällt f, also ist f′ negativ; zwischen −2 und 0 steigt f, also ist f′ positiv.'},
+    {c:[1, 0, 0, -1/3, 1/12], d:['neg','shift','vshift'], e:'Bei x = 0 hat f einen <b>Sattelpunkt</b>: f′ berührt dort die x-Achse ohne Vorzeichenwechsel. Bei x = 3 hat f einen Tiefpunkt: Nullstelle von f′ mit Wechsel von − nach +.'},
+    {c:[-2, -1, 0.5], d:['neg','shift','vshift'], e:'f ist eine Parabel mit Tiefpunkt bei x = 1, also ist f′ eine Gerade mit der Nullstelle 1. Links davon fällt f (f′ negativ), rechts davon steigt f (f′ positiv).'},
+    {c:[0, 2, 0, -1/6], d:['neg','shift','vshift'], e:'Tiefpunkt bei x = −2 und Hochpunkt bei x = 2, also Nullstellen von f′ bei −2 und 2. Dazwischen steigt f, also ist f′ positiv; außen fällt f, also ist f′ negativ.'},
+    {c:[0, 0.5, 0, 1/6], d:['neg','shift','vshift'], vs:-1.5, e:'f steigt überall und hat keine waagerechte Tangente, also ist f′ überall positiv und hat keine Nullstelle. Am flachsten ist f bei x = 0 (Wendepunkt), dort hat f′ seinen Tiefpunkt.'}
+  ];
+  var REASON = {
+    neg:'hat das falsche Vorzeichen: Wo f steigt, verläuft dieser Graph unterhalb der x-Achse (und umgekehrt).',
+    shift:'ist seitlich verschoben: Seine Nullstellen bzw. Extremstellen liegen nicht dort, wo f waagerechte Tangenten hat bzw. am steilsten oder flachsten ist.',
+    vshift:'ist nach oben oder unten verschoben: Er hat Nullstellen an Stellen, an denen f keine waagerechte Tangente hat (oder keine Nullstelle, wo f eine waagerechte Tangente hat).'
+  };
+  var wrap = $('#zuoOpts'), fb = $('#zuoFb'), sc = $('#zuoScore'), score = 0, total = 0, last = -1;
+  function next(){
+    var idx; do { idx = Math.floor(Math.random() * POOL.length); } while (idx === last); last = idx;
+    var it = POOL[idx], dc = der(it.c), answered = false;
+    var fF = function(x){ return ev(it.c, x); }, dF = function(x){ return ev(dc, x); };
+    var types = shuffle(it.d.slice()).slice(0, 2);
+    var opts = [{k:'ok', g:dF}].concat(types.map(function(t){
+      if (t === 'neg') return {k:t, g:function(x){ return -dF(x); }};
+      if (t === 'shift'){ var sh = Math.random() < 0.5 ? 1 : -1; return {k:t, g:function(x){ return dF(x - sh); }}; }
+      var v = it.vs !== undefined ? it.vs : (Math.random() < 0.5 ? 1.5 : -1.5); return {k:t, g:function(x){ return dF(x) + v; }};
+    }));
+    shuffle(opts);
+    var P = new Plot(fsvg, {xmin:-4, xmax:4, ymin:-5, ymax:5});
+    P.path(fF, {color:C.f, width:3});
+    P.text(-3.85, 4.3, 'Graph von f', {color:C.f, size:14});
+    wrap.innerHTML = '';
+    opts.forEach(function(o, i){
+      o.L = 'ABC'.charAt(i);
+      var div = document.createElement('div'); div.className = 'opt';
+      div.innerHTML = '<div class="tag">Graph ' + o.L + '</div><svg viewBox="0 0 300 220"></svg>';
+      wrap.appendChild(div); o.div = div;
+      var p = new Plot(div.querySelector('svg'), {xmin:-4, xmax:4, ymin:-5, ymax:5, xlab:2, ylab:2, pad:[8, 10, 8, 8]});
+      p.path(o.g, {color:C.fp, width:2.6});
+      div.addEventListener('click', function(){
+        if (answered) return; answered = true; total++;
+        var ok = o.k === 'ok'; if (ok) score++;
+        var right = opts.filter(function(q){ return q.k === 'ok'; })[0];
+        right.div.classList.add('right'); if (!ok) div.classList.add('wrong');
+        var h = ok ? '<b>Richtig!</b> ' : '<b>Leider nicht.</b> Richtig ist <b>Graph ' + right.L + '</b>. ';
+        h += it.e + '<ul style="margin:8px 0 0">' + opts.filter(function(q){ return q.k !== 'ok'; }).map(function(q){ return '<li>Graph ' + q.L + ' ' + REASON[q.k] + '</li>'; }).join('') + '</ul>';
+        fb.innerHTML = h; fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+        sc.textContent = score + ' von ' + total + ' richtig';
+      });
+    });
+    fb.className = 'feedback'; fb.innerHTML = '';
+  }
+  $('#zuoNext').addEventListener('click', next);
+  next();
+})();
+
+/* ------------------------------------------------ 4 Ableitungs-Trainer */
+(function(){
+  var box = $('#trainer'); if (!box) return;
+  function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = a % b; a = b; b = t; } return a || 1; }
+  function Fr(n, d){ if (d === undefined) d = 1; if (d < 0){ n = -n; d = -d; } var g = gcd(n, d); return {n:n / g, d:d / g}; }
+  function fmul(a, b){ return Fr(a.n * b.n, a.d * b.d); }
+  function fadd(a, b){ return Fr(a.n * b.d + b.n * a.d, a.d * b.d); }
+  var DEC = {2:1, 4:1, 5:1, 8:1, 10:1, 20:1, 25:1};
+  function fstr(a){ var n = Math.abs(a.n), d = a.d; if (d === 1) return String(n); if (DEC[d]) return String(n / d).replace('.', ','); return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; }
+  function sfstr(a){ return (a.n < 0 ? '−' : '') + fstr(a); }
+  function poly(terms, v){
+    var ts = terms.filter(function(t){ return t.c.n !== 0; }).sort(function(a, b){ return b.e - a.e; });
+    if (!ts.length) return '0';
+    return ts.map(function(t, i){
+      var neg = t.c.n < 0, sign = i === 0 ? (neg ? '−' : '') : (neg ? ' − ' : ' + ');
+      var coef = (t.e > 0 && Math.abs(t.c.n) === 1 && t.c.d === 1) ? '' : fstr(t.c);
+      var vv = t.e === 0 ? '' : (t.e === 1 ? '<i>' + v + '</i>' : '<i>' + v + '</i><sup>' + t.e + '</sup>');
+      return sign + coef + vv;
+    }).join('');
+  }
+  function derive(terms){ return terms.filter(function(t){ return t.e > 0; }).map(function(t){ return {c:fmul(t.c, Fr(t.e)), e:t.e - 1}; }); }
+  function combine(terms){ var m = {}; terms.forEach(function(t){ m[t.e] = m[t.e] ? fadd(m[t.e], t.c) : t.c; }); return Object.keys(m).map(function(e){ return {c:m[e], e:+e}; }).filter(function(t){ return t.c.n !== 0; }); }
+  function evalT(terms, x){ return terms.reduce(function(acc, t){ return fadd(acc, fmul(t.c, Fr(Math.pow(x, t.e)))); }, Fr(0)); }
+  var FRACS = {2:[[1,2],[3,2]], 3:[[1,3],[2,3],[1,6]], 4:[[1,4],[1,2],[3,4]], 5:[[1,5],[2,5]], 6:[[1,3],[1,6],[1,2]]};
+  function coef(e){ var s = Math.random() < 0.35 ? -1 : 1; if (e >= 2 && FRACS[e] && Math.random() < 0.3){ var p = rnd(FRACS[e]); return Fr(s * p[0], p[1]); } return Fr(s * rnd([1,2,3,4,5,6,7,8,9])); }
+  function genPoly(maxE){
+    var k = 2 + Math.floor(Math.random() * 3), ex = {}, list = [];
+    var first = 2 + Math.floor(Math.random() * (maxE - 1)); ex[first] = 1; list.push(first);
+    while (list.length < k){ var e = Math.floor(Math.random() * (maxE + 1)); if (!ex[e]){ ex[e] = 1; list.push(e); } }
+    return list.map(function(e){ return {c:coef(e), e:e}; });
+  }
+  function q(terms){ return terms.map(function(t){ return {c:t.c, e:t.e}; }); }
+
+  function makeFn(){
+    var r = Math.random();
+    if (r < 0.2){ // Klammer im Quadrat
+      var k = rnd([1, 1, 2, 3]), a = rnd([1,2,3,4,5]) * (Math.random() < 0.5 ? -1 : 1), add = Math.random() < 0.5 ? rnd([1,2,3,5,7,8]) * (Math.random() < 0.5 ? -1 : 1) : 0;
+      var disp = '(' + (k === 1 ? '' : k) + '<i>x</i> ' + (a < 0 ? '−' : '+') + ' ' + Math.abs(a) + ')<sup>2</sup>' + (add ? ' ' + (add < 0 ? '−' : '+') + ' ' + Math.abs(add) : '');
+      var exp = combine([{c:Fr(k * k), e:2}, {c:Fr(2 * k * a), e:1}, {c:Fr(a * a + add), e:0}]);
+      var cor = derive(exp), dis = [];
+      if (k === 1) dis.push({t:[{c:Fr(2), e:1}, {c:Fr(a), e:0}], w:'Das gemischte Glied der binomischen Formel heißt 2·a·b, also 2·' + paren(a, 0) + '·x. Erst ausmultiplizieren, dann ableiten.'});
+      else dis.push({t:[{c:Fr(2 * k), e:1}, {c:Fr(2 * a), e:0}], w:'Die Klammer darf man nicht einfach wie x² ableiten. Erst ausmultiplizieren, dann ableiten.'});
+      dis.push({t:[{c:Fr(2 * k * k), e:1}], w:'Das gemischte Glied 2·a·b der binomischen Formel wurde vergessen.'});
+      dis.push({t:[{c:Fr(2 * k * k), e:1}, {c:Fr(2 * k * a + a * a + add), e:0}], w:'Der konstante Summand fällt beim Ableiten weg.'});
+      return {name:'f', v:'x', disp:disp, terms:exp, cor:cor, dis:dis, note:'Ausmultipliziert: f(x) = ' + poly(exp, 'x')};
+    }
+    var v = rnd(['x','x','x','t','r']), name = v === 'x' ? 'f' : (v === 't' ? rnd(['h','s']) : 'A');
+    var terms = genPoly(5), cor = derive(terms), dis = [];
+    var pos = terms.filter(function(t){ return t.e > 0; });
+    dis.push({t:pos.map(function(t){ return {c:fmul(t.c, Fr(t.e)), e:t.e}; }), w:'Der Exponent wird um 1 verringert: xⁿ → n·xⁿ⁻¹.'});
+    dis.push({t:pos.map(function(t){ return {c:t.c, e:t.e - 1}; }), w:'Der Exponent kommt als Faktor nach vorne (Potenzregel).'});
+    dis.push({t:pos.map(function(t){ return {c:Fr(t.e * (t.c.n < 0 ? -1 : 1)), e:t.e - 1}; }), w:'Der Vorfaktor bleibt stehen (Faktorregel): 3x² → 6x, nicht 2x.'});
+    var cst = terms.filter(function(t){ return t.e === 0; })[0];
+    if (cst) dis.push({t:q(cor).concat([{c:cst.c, e:0}]), w:'Ein konstanter Summand fällt beim Ableiten weg.'});
+    var lin = terms.filter(function(t){ return t.e === 1; })[0];
+    if (lin) dis.push({t:q(cor).filter(function(t){ return t.e !== 0; }).concat([{c:lin.c, e:1}]), w:'Ein x ohne Exponent wird zu 1: 5x → 5, nicht 5x.'});
+    var lead = q(cor); if (lead.length){ lead[0] = {c:Fr(-lead[0].c.n, lead[0].c.d), e:lead[0].e}; dis.push({t:lead, w:'Vorzeichenfehler.'}); }
+    return {name:name, v:v, disp:poly(terms, v), terms:terms, cor:cor, dis:dis};
+  }
+
+  var mode = 'fn', streak = 0, right = 0, total = 0, cur = null;
+  var task = $('#trTask'), ans = $('#trAnswer'), fb = $('#trFb'), prompt = $('#trPrompt');
+  function score(){ $('#trScore').textContent = 'Serie: ' + streak + (streak >= 10 ? ' 🎉' : '') + ' · richtig: ' + right + ' von ' + total; }
+  function done(ok, html){ total++; if (ok){ right++; streak++; } else streak = 0; fb.innerHTML = html; fb.className = 'feedback show ' + (ok ? 'ok' : 'no'); score(); }
+  function stepsHTML(it){
+    return it.terms.filter(function(t){ return t.c.n !== 0; }).sort(function(a, b){ return b.e - a.e; }).map(function(t){
+      var d = t.e === 0 ? '0' : poly([{c:fmul(t.c, Fr(t.e)), e:t.e - 1}], it.v);
+      return poly([t], it.v) + ' → ' + d;
+    }).join(' &nbsp;·&nbsp; ');
+  }
+  function newFn(){
+    cur = makeFn();
+    var corS = poly(cur.cor, cur.v), seen = {}, opts = [{s:corS, ok:true}];
+    seen[corS] = 1;
+    shuffle(cur.dis).forEach(function(d){ var s = poly(combine(d.t), cur.v); if (!seen[s] && opts.length < 4){ seen[s] = 1; opts.push({s:s, w:d.w}); } });
+    for (var k2 = 2; opts.length < 4 && k2 < 8; k2++){ var alt = q(cur.cor); alt[0] = {c:fmul(alt[0].c, Fr(k2)), e:alt[0].e}; var s2 = poly(combine(alt), cur.v); if (!seen[s2]){ seen[s2] = 1; opts.push({s:s2, w:'Beim Vorfaktor verrechnet: Exponent mal Vorfaktor genau ausrechnen.'}); } }
+    shuffle(opts);
+    prompt.innerHTML = 'Bestimme die Ableitungsfunktion. Welche Antwort ist richtig?';
+    task.innerHTML = cur.name + '(<i>' + cur.v + '</i>) = ' + cur.disp;
+    ans.innerHTML = '<div class="mc"></div>';
+    var mc = ans.firstChild, answered = false;
+    opts.forEach(function(o){
+      var b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = cur.name + '′(<i>' + cur.v + '</i>) = ' + o.s; mc.appendChild(b); o.b = b;
+      b.addEventListener('click', function(){
+        if (answered) return; answered = true;
+        opts.forEach(function(p){ if (p.ok) p.b.classList.add('right'); });
+        if (!o.ok) b.classList.add('wrong');
+        var h = o.ok ? '<b>Richtig!</b>' : '<b>Leider falsch.</b> ' + o.w;
+        h += '<br>' + (cur.note ? cur.note + '<br>' : '') + 'Summand für Summand: ' + stepsHTML(cur.note ? {terms:cur.terms, v:cur.v} : cur);
+        done(!!o.ok, h);
+      });
+    });
+    fb.className = 'feedback';
+  }
+  function parseNum(s){
+    s = s.trim().replace(/−/g, '-').replace(/\s+/g, '').replace(',', '.');
+    if (!s) return NaN;
+    if (s.indexOf('/') >= 0){ var p = s.split('/'); return parseFloat(p[0]) / parseFloat(p[1]); }
+    return Number(s);
+  }
+  function newVal(){
+    var it, x0, val;
+    do {
+      it = makeFn();
+      if (it.v !== 'x' || it.note){ continue; }
+      var maxE = Math.max.apply(null, it.terms.map(function(t){ return t.e; }));
+      x0 = maxE >= 5 ? rnd([-1, 1, 2]) : (maxE === 4 ? rnd([-2, -1, 1, 2]) : rnd([-2, -1, 1, 2, 3]));
+      val = evalT(it.cor, x0);
+      if (Math.abs(val.n / val.d) <= 400) break;
+    } while (true);
+    cur = it;
+    prompt.innerHTML = 'Bestimme erst f′(x) und setze dann ein. Gib das Ergebnis ein (z. B. −12 oder 2,5).';
+    task.innerHTML = 'f(<i>x</i>) = ' + it.disp + ' &nbsp;&nbsp;·&nbsp;&nbsp; f′(' + num(x0, 0) + ') = ?';
+    ans.innerHTML = '<div class="controls"><label>f′(' + num(x0, 0) + ') = <input class="inline-input" id="trIn" inputmode="decimal" autocomplete="off"></label><button type="button" class="primary" id="trCheck">Prüfen</button></div>';
+    var inp = $('#trIn'), answered = false;
+    function check(){
+      if (answered) return;
+      var u = parseNum(inp.value); if (isNaN(u)){ inp.focus(); return; }
+      answered = true;
+      var exact = val.n / val.d, ok = Math.abs(u - exact) < 1e-6 || (val.d !== 1 && Math.abs(u - exact) < 0.006);
+      var sub = it.cor.filter(function(t){ return t.c.n !== 0; }).sort(function(a, b){ return b.e - a.e; }).map(function(t, i){
+        var neg = t.c.n < 0, sign = i === 0 ? (neg ? '−' : '') : (neg ? ' − ' : ' + ');
+        var xs = x0 < 0 ? '(' + num(x0, 0) + ')' : num(x0, 0);
+        var body = t.e === 0 ? fstr(t.c) : ((Math.abs(t.c.n) === 1 && t.c.d === 1) ? '' : fstr(t.c) + '·') + xs + (t.e > 1 ? '<sup>' + t.e + '</sup>' : '');
+        return sign + body;
+      }).join('');
+      var h = (ok ? '<b>Richtig!</b>' : '<b>Leider falsch.</b>') + '<br>f′(x) = ' + poly(it.cor, 'x') + '<br>f′(' + num(x0, 0) + ') = ' + sub + ' = <b>' + sfstr(val) + '</b>' + (val.d !== 1 ? ' ≈ ' + num(exact, 3) : '');
+      if (!ok && x0 < 0) h += '<br><i>Tipp: Negative Zahlen in Klammern einsetzen. (−2)² = 4, aber (−2)³ = −8.</i>';
+      done(ok, h);
+    }
+    $('#trCheck').addEventListener('click', check);
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+    fb.className = 'feedback';
+  }
+  function next(){ if (mode === 'fn') newFn(); else newVal(); }
+  Array.prototype.forEach.call(document.querySelectorAll('#trMode button'), function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-m');
+      Array.prototype.forEach.call(document.querySelectorAll('#trMode button'), function(x){ x.classList.toggle('on', x === b); });
+      next();
+    });
+  });
+  $('#trNext').addEventListener('click', next);
+  score(); next();
+})();
+
+/* ------------------------------------------------ Statische Grafiken */
+(function(){
+  var s;
+  if ((s = $('#sonnePlot'))){
+    var h = [0, 0, 4.5, -0.25], hd = der(h);
+    var P = new Plot(s, {xmin:-0.6, xmax:12.9, ymin:-20, ymax:290, ystep:20, xlab:2, ylab:2, xname:'t in Wochen', yname:'cm'});
+    P.path(function(t){ return ev(h, t); }, {from:0, to:12, color:C.f, width:3});
+    P.path(function(t){ return 10 * ev(hd, t); }, {from:0, to:12, color:C.fp, width:2.4, dash:'8 5'});
+    P.text(10.2, ev(h, 10.2), 'h', {color:C.f, dx:-16, dy:-6, size:15});
+    P.text(3, 10 * ev(hd, 3), 'h′ · 10', {color:C.fp, dx:-60, dy:-6, size:14});
+  }
+  var f7 = [-1, 1.5, 0.5, -1/6], d7 = der(f7);
+  if ((s = $('#ex7f'))){
+    var P7 = new Plot(s, {xmin:-3, xmax:5.5, ymin:-4, ymax:4.5});
+    P7.path(function(x){ return ev(f7, x); }, {color:C.f, width:3});
+    P7.text(4.4, ev(f7, 4.4), 'f', {color:C.f, dx:10, dy:0, size:16});
+  }
+  if ((s = $('#ex7s'))){
+    var Q7 = new Plot(s, {xmin:-3, xmax:5.5, ymin:-4, ymax:4.5});
+    Q7.path(function(x){ return ev(f7, x); }, {color:C.f, width:2.2, dash:'7 5'});
+    Q7.path(function(x){ return ev(d7, x); }, {color:C.fp, width:3});
+    [[-1, 'TP'], [1, 'WP'], [3, 'HP']].forEach(function(p){ Q7.seg(p[0], ev(f7, p[0]), p[0], ev(d7, p[0]), {color:C.muted, width:1.2, dash:'3 4'}); Q7.dot(p[0], ev(f7, p[0]), {color:C.f, r:4, label:p[1], size:12}); });
+    Q7.dot(-1, 0, {color:C.fp}); Q7.dot(3, 0, {color:C.fp}); Q7.dot(1, 2, {color:C.fp, label:'(1 | 2)', tcolor:C.fp});
+    Q7.text(4.3, ev(d7, 4.3), 'f′', {color:C.fp, dx:10, dy:0, size:16});
+    Q7.text(-2.6, ev(f7, -2.6), 'f', {color:C.f, dx:10, dy:4, size:15});
+  }
+  var d8 = [-4, 0, 1], f8 = [0, -4, 0, 1/3];
+  if ((s = $('#ex8fp'))){
+    var P8 = new Plot(s, {xmin:-4, xmax:4, ymin:-5, ymax:6});
+    P8.path(function(x){ return ev(d8, x); }, {color:C.fp, width:3});
+    P8.text(3.05, ev(d8, 3.05), 'f′', {color:C.fp, dx:10, dy:4, size:16});
+  }
+  if ((s = $('#ex8s'))){
+    var Q8 = new Plot(s, {xmin:-4.5, xmax:4.5, ymin:-7, ymax:7, ylab:2});
+    Q8.path(function(x){ return ev(d8, x); }, {color:C.fp, width:2, dash:'7 5'});
+    Q8.path(function(x){ return ev(f8, x); }, {color:C.f, width:3});
+    Q8.dot(-2, ev(f8, -2), {color:C.f, label:'HP'}); Q8.dot(2, ev(f8, 2), {color:C.f, label:'TP', dy:18}); Q8.dot(0, 0, {color:C.f, label:'WP'});
+    Q8.text(4, ev(f8, 4), 'f', {color:C.f, dx:-16, dy:4, size:16});
+    Q8.text(3.4, ev(d8, 3.4), 'f′', {color:C.fp, dx:10, dy:4, size:15});
+  }
+  if ((s = $('#ballonPlot'))){
+    var hb = [0, 0, 12, -1];
+    var PB = new Plot(s, {xmin:-0.4, xmax:10.7, ymin:-20, ymax:290, ystep:20, ylab:2, xname:'t in min', yname:'h in m'});
+    PB.path(function(t){ return ev(hb, t); }, {from:0, to:10, color:C.f, width:3});
+    PB.text(5, ev(hb, 5), 'h', {color:C.f, dx:-18, dy:-4, size:15});
+  }
+})();
+
+/* ------------------------------------------------ Selbstcheck */
+(function(){
+  var ul = $('#selfcheck'); if (!ul) return;
+  var ITEMS = [
+    ['dq', 'Ich kann den Differenzenquotienten aufstellen und berechnen, auch mit Tabellen und Einheiten.', '#mittlere'],
+    ['sek', 'Ich kann eine Sekante zeichnen, ihre Steigung ablesen und ihre Gleichung aufstellen.', '#mittlere'],
+    ['grenz', 'Ich kann erklären, wie man von der mittleren zur lokalen Änderungsrate kommt.', '#lokale'],
+    ['hmeth', 'Ich kann f′(x₀) mit der h-Methode berechnen und schreibe den Grenzwert richtig auf.', '#lokale'],
+    ['tanz', 'Ich kann eine Tangente zeichnen und ihre Steigung ablesen.', '#lokale'],
+    ['tang', 'Ich kann die Gleichung einer Tangente aufstellen.', '#tangente'],
+    ['graf', 'Ich kann zum Graphen von f den Graphen von f′ skizzieren (und umgekehrt).', '#grafisch'],
+    ['begr', 'Ich kenne Hoch-, Tief-, Sattel- und Wendepunkt und weiß, was sie für f′ bedeuten.', '#grafisch'],
+    ['zuo', 'Ich kann f′-Graphen zuordnen und begründen, warum die anderen nicht passen.', '#zuordnen'],
+    ['regeln', 'Ich beherrsche Potenz-, Faktor-, Summen- und Konstantenregel ohne CAS.', '#trainer'],
+    ['stelle', 'Ich kann f′(x₀) mit der Ableitungsfunktion berechnen.', '#regeln'],
+    ['waag', 'Ich kann Stellen mit waagerechter Tangente oder vorgegebener Steigung berechnen.', '#tangente'],
+    ['deut', 'Ich kann mittlere und lokale Änderungsraten im Sachzusammenhang deuten.', '#anwendung'],
+    ['anw', 'Ich kann Anwendungsaufgaben lösen und schreibe immer den Ansatz auf.', '#anwendung'],
+    ['cas', 'Ich finde im CAS: Ableitung, Ableitung an einem Punkt, Graph von f′ und Lösen.', '#cas'],
+    ['zus', 'Zusatz: Normale, Steigungswinkel und Differenzierbarkeit.', '#tangente']
+  ];
+  var KEY = 'ef-klausur2-selfcheck', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  ITEMS.forEach(function(it){
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="lvl">' + ['unsicher', 'geht so', 'sicher'].map(function(l, v){ return '<button type="button" data-v="' + v + '">' + l + '</button>'; }).join('') + '</span><span class="txt">' + it[1] + '</span><a class="go" href="' + it[2] + '">wiederholen →</a>';
+    Array.prototype.forEach.call(li.querySelectorAll('button'), function(b){ b.addEventListener('click', function(){ st[it[0]] = +b.getAttribute('data-v'); save(); render(); }); });
+    ul.appendChild(li);
+  });
+  function render(){
+    Array.prototype.forEach.call(ul.children, function(li, i){ var v = st[ITEMS[i][0]]; Array.prototype.forEach.call(li.querySelectorAll('button'), function(b){ b.classList.toggle('on', String(v) === b.getAttribute('data-v')); }); });
+    var sure = ITEMS.filter(function(it){ return st[it[0]] === 2; }).length;
+    $('#sideScore').textContent = sure + ' von ' + ITEMS.length;
+    $('#sideBar').style.width = (100 * sure / ITEMS.length) + '%';
+  }
+  $('#checkReset').addEventListener('click', function(){ st = {}; save(); render(); });
+  render();
+})();
+
+/* ------------------------------------------------ Navigation */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tocList a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var mob = $('#mobileNav'), bar = $('#progress'), ticking = false;
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY + 140, cur = 0;
+    secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === cur); });
+    if (mob) mob.value = links[cur].getAttribute('href');
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? 100 * h.scrollTop / max : 0) + '%';
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } });
+  if (mob) mob.addEventListener('change', function(){ var t = document.querySelector(mob.value); if (t) t.scrollIntoView({behavior:'smooth'}); });
+  window.addEventListener('beforeprint', function(){ Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){ d.open = true; }); });
+  onScroll();
+})();
+})();
+</script>
+</body>
+</html>
